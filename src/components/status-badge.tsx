@@ -1,0 +1,66 @@
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
+
+export type ToneStatus = "success" | "warning" | "info" | "danger" | "neutral" | "muted";
+
+const TONE_CLASS: Record<ToneStatus, string> = {
+  success: "bg-success/12 text-success-foreground bg-success text-success border-success/25",
+  warning: "bg-warning text-warning-foreground border-warning/25",
+  info: "bg-info text-info-foreground border-info/25",
+  danger: "bg-destructive text-destructive-foreground border-destructive/25",
+  neutral: "bg-secondary text-secondary-foreground border-transparent",
+  muted: "bg-muted text-muted-foreground border-transparent",
+};
+
+const STATUS_TONE: Record<string, ToneStatus> = {
+  // Peserta
+  Aktif: "success",
+  Asesmen: "info",
+  Menunggu: "warning",
+  Selesai: "muted",
+  // Pembayaran
+  Lunas: "success",
+  "Belum Lunas": "warning",
+  Cicilan: "info",
+  "Menunggu Verifikasi": "neutral",
+  // Sesi
+  Terjadwal: "info",
+  Berlangsung: "success",
+  Terlaksana: "muted",
+  "Dijadwalkan Ulang": "warning",
+  Dibatalkan: "danger",
+  // Tarif
+  Usulan: "warning",
+  "Perlu Keputusan": "neutral",
+  "Perlu konfirmasi": "warning",
+  "Operasional (perlu konfirmasi)": "success",
+  Cuti: "muted",
+};
+
+export function StatusBadge({
+  status,
+  className,
+  tone,
+}: {
+  status: string;
+  className?: string;
+  tone?: ToneStatus;
+}) {
+  const resolved = tone ?? STATUS_TONE[status] ?? "neutral";
+  return (
+    <Badge variant="outline" className={cn("font-medium", TONE_CLASS[resolved], className)}>
+      {status}
+    </Badge>
+  );
+}
+
+export function StageBadge({ stage, className }: { stage: number; className?: string }) {
+  return (
+    <Badge
+      variant="outline"
+      className={cn("border-dashed border-info/40 bg-info/10 text-info font-medium", className)}
+    >
+      Tahap {stage}
+    </Badge>
+  );
+}

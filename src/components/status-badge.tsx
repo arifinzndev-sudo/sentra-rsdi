@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export type ToneStatus = "success" | "warning" | "info" | "danger" | "neutral" | "muted";
 
 const TONE_CLASS: Record<ToneStatus, string> = {
-  success: "bg-success/12 text-success-foreground bg-success text-success border-success/25",
+  success: "bg-success text-success-foreground border-success/25",
   warning: "bg-warning text-warning-foreground border-warning/25",
   info: "bg-info text-info-foreground border-info/25",
   danger: "bg-destructive text-destructive-foreground border-destructive/25",

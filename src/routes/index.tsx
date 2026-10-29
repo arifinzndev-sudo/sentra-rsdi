@@ -250,13 +250,13 @@ function KpiCard({
 function BarChartDemo({ data }: { data: { bulan: string; peserta: number }[] }) {
   const max = Math.max(...data.map((d) => d.peserta));
   return (
-    <div className="flex h-44 items-end gap-3 pt-2" aria-label="Grafik pendaftaran peserta per bulan">
+    <div className="flex h-44 items-stretch gap-3 pt-2" aria-label="Grafik pendaftaran peserta per bulan">
       {data.map((d) => (
-        <div key={d.bulan} className="flex flex-1 flex-col items-center gap-2">
+        <div key={d.bulan} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
           <span className="text-xs font-semibold text-foreground/80">{d.peserta}</span>
           <div
             className="w-full max-w-12 rounded-t-md bg-gradient-to-t from-primary/70 to-primary transition-all"
-            style={{ height: `${Math.max((d.peserta / max) * 100, 6)}%` }}
+            style={{ height: `${Math.max((d.peserta / max) * 55, 6)}%` }}
           />
           <span className="text-xs text-muted-foreground">{d.bulan}</span>
         </div>

@@ -10,33 +10,560 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EdukasiHargaAksesRouteImport } from './routes/edukasi/harga-akses'
+import { Route as EdukasiKatalogRouteImport } from './routes/edukasi/katalog'
+import { Route as EdukasiKategoriRouteImport } from './routes/edukasi/kategori'
+import { Route as JadwalGeneratorRouteImport } from './routes/jadwal/generator'
+import { Route as JadwalKalenderRouteImport } from './routes/jadwal/kalender'
+import { Route as JadwalKehadiranRouteImport } from './routes/jadwal/kehadiran'
+import { Route as JadwalOfflineRouteImport } from './routes/jadwal/offline'
+import { Route as JadwalOnlineRouteImport } from './routes/jadwal/online'
+import { Route as KatalogKonsultasiRouteImport } from './routes/katalog/konsultasi'
+import { Route as KatalogPenunjangRouteImport } from './routes/katalog/penunjang'
+import { Route as KatalogProdukRouteImport } from './routes/katalog/produk'
+import { Route as KatalogProgramRouteImport } from './routes/katalog/program'
+import { Route as KatalogPromoRouteImport } from './routes/katalog/promo'
+import { Route as PengaturanAuditRouteImport } from './routes/pengaturan/audit'
+import { Route as PengaturanCabangRouteImport } from './routes/pengaturan/cabang'
+import { Route as PengaturanKonfigurasiJadwalRouteImport } from './routes/pengaturan/konfigurasi-jadwal'
+import { Route as PengaturanKonfigurasiLayananRouteImport } from './routes/pengaturan/konfigurasi-layanan'
+import { Route as PengaturanPenggunaRouteImport } from './routes/pengaturan/pengguna'
+import { Route as PengaturanTemplateProgramRouteImport } from './routes/pengaturan/template-program'
+import { Route as PenunjangAlkesRouteImport } from './routes/penunjang/alkes'
+import { Route as PenunjangGiziRouteImport } from './routes/penunjang/gizi'
+import { Route as PenunjangLaboratoriumRouteImport } from './routes/penunjang/laboratorium'
+import { Route as PenunjangObatRouteImport } from './routes/penunjang/obat'
+import { Route as PesananCicilanRouteImport } from './routes/pesanan/cicilan'
+import { Route as PesananDaftarRouteImport } from './routes/pesanan/daftar'
+import { Route as PesananPembayaranRouteImport } from './routes/pesanan/pembayaran'
+import { Route as PesananRefundRouteImport } from './routes/pesanan/refund'
+import { Route as PesananTagihanRouteImport } from './routes/pesanan/tagihan'
+import { Route as PesertaAsesmenRouteImport } from './routes/peserta/asesmen'
+import { Route as PesertaDaftarRouteImport } from './routes/peserta/daftar'
+import { Route as PesertaDetailRouteImport } from './routes/peserta/detail'
+import { Route as PesertaDokumenRouteImport } from './routes/peserta/dokumen'
+import { Route as PesertaPendaftaranRouteImport } from './routes/peserta/pendaftaran'
+import { Route as ProgramAktifRouteImport } from './routes/program/aktif'
+import { Route as ProgramPendaftaranRouteImport } from './routes/program/pendaftaran'
+import { Route as ProgramProgresRouteImport } from './routes/program/progres'
+import { Route as ProgramTemplateRouteImport } from './routes/program/template'
+import { Route as TenagaDataRouteImport } from './routes/tenaga/data'
+import { Route as TenagaKetersediaanRouteImport } from './routes/tenaga/ketersediaan'
+import { Route as TenagaPenugasanRouteImport } from './routes/tenaga/penugasan'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EdukasiHargaAksesRoute = EdukasiHargaAksesRouteImport.update({
+  id: '/edukasi/harga-akses',
+  path: '/edukasi/harga-akses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EdukasiKatalogRoute = EdukasiKatalogRouteImport.update({
+  id: '/edukasi/katalog',
+  path: '/edukasi/katalog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EdukasiKategoriRoute = EdukasiKategoriRouteImport.update({
+  id: '/edukasi/kategori',
+  path: '/edukasi/kategori',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JadwalGeneratorRoute = JadwalGeneratorRouteImport.update({
+  id: '/jadwal/generator',
+  path: '/jadwal/generator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JadwalKalenderRoute = JadwalKalenderRouteImport.update({
+  id: '/jadwal/kalender',
+  path: '/jadwal/kalender',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JadwalKehadiranRoute = JadwalKehadiranRouteImport.update({
+  id: '/jadwal/kehadiran',
+  path: '/jadwal/kehadiran',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JadwalOfflineRoute = JadwalOfflineRouteImport.update({
+  id: '/jadwal/offline',
+  path: '/jadwal/offline',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JadwalOnlineRoute = JadwalOnlineRouteImport.update({
+  id: '/jadwal/online',
+  path: '/jadwal/online',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KatalogKonsultasiRoute = KatalogKonsultasiRouteImport.update({
+  id: '/katalog/konsultasi',
+  path: '/katalog/konsultasi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KatalogPenunjangRoute = KatalogPenunjangRouteImport.update({
+  id: '/katalog/penunjang',
+  path: '/katalog/penunjang',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KatalogProdukRoute = KatalogProdukRouteImport.update({
+  id: '/katalog/produk',
+  path: '/katalog/produk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KatalogProgramRoute = KatalogProgramRouteImport.update({
+  id: '/katalog/program',
+  path: '/katalog/program',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KatalogPromoRoute = KatalogPromoRouteImport.update({
+  id: '/katalog/promo',
+  path: '/katalog/promo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PengaturanAuditRoute = PengaturanAuditRouteImport.update({
+  id: '/pengaturan/audit',
+  path: '/pengaturan/audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PengaturanCabangRoute = PengaturanCabangRouteImport.update({
+  id: '/pengaturan/cabang',
+  path: '/pengaturan/cabang',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PengaturanKonfigurasiJadwalRoute =
+  PengaturanKonfigurasiJadwalRouteImport.update({
+    id: '/pengaturan/konfigurasi-jadwal',
+    path: '/pengaturan/konfigurasi-jadwal',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PengaturanKonfigurasiLayananRoute =
+  PengaturanKonfigurasiLayananRouteImport.update({
+    id: '/pengaturan/konfigurasi-layanan',
+    path: '/pengaturan/konfigurasi-layanan',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PengaturanPenggunaRoute = PengaturanPenggunaRouteImport.update({
+  id: '/pengaturan/pengguna',
+  path: '/pengaturan/pengguna',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PengaturanTemplateProgramRoute =
+  PengaturanTemplateProgramRouteImport.update({
+    id: '/pengaturan/template-program',
+    path: '/pengaturan/template-program',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PenunjangAlkesRoute = PenunjangAlkesRouteImport.update({
+  id: '/penunjang/alkes',
+  path: '/penunjang/alkes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PenunjangGiziRoute = PenunjangGiziRouteImport.update({
+  id: '/penunjang/gizi',
+  path: '/penunjang/gizi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PenunjangLaboratoriumRoute = PenunjangLaboratoriumRouteImport.update({
+  id: '/penunjang/laboratorium',
+  path: '/penunjang/laboratorium',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PenunjangObatRoute = PenunjangObatRouteImport.update({
+  id: '/penunjang/obat',
+  path: '/penunjang/obat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PesananCicilanRoute = PesananCicilanRouteImport.update({
+  id: '/pesanan/cicilan',
+  path: '/pesanan/cicilan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PesananDaftarRoute = PesananDaftarRouteImport.update({
+  id: '/pesanan/daftar',
+  path: '/pesanan/daftar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PesananPembayaranRoute = PesananPembayaranRouteImport.update({
+  id: '/pesanan/pembayaran',
+  path: '/pesanan/pembayaran',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PesananRefundRoute = PesananRefundRouteImport.update({
+  id: '/pesanan/refund',
+  path: '/pesanan/refund',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PesananTagihanRoute = PesananTagihanRouteImport.update({
+  id: '/pesanan/tagihan',
+  path: '/pesanan/tagihan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PesertaAsesmenRoute = PesertaAsesmenRouteImport.update({
+  id: '/peserta/asesmen',
+  path: '/peserta/asesmen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PesertaDaftarRoute = PesertaDaftarRouteImport.update({
+  id: '/peserta/daftar',
+  path: '/peserta/daftar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PesertaDetailRoute = PesertaDetailRouteImport.update({
+  id: '/peserta/detail',
+  path: '/peserta/detail',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PesertaDokumenRoute = PesertaDokumenRouteImport.update({
+  id: '/peserta/dokumen',
+  path: '/peserta/dokumen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PesertaPendaftaranRoute = PesertaPendaftaranRouteImport.update({
+  id: '/peserta/pendaftaran',
+  path: '/peserta/pendaftaran',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgramAktifRoute = ProgramAktifRouteImport.update({
+  id: '/program/aktif',
+  path: '/program/aktif',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgramPendaftaranRoute = ProgramPendaftaranRouteImport.update({
+  id: '/program/pendaftaran',
+  path: '/program/pendaftaran',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgramProgresRoute = ProgramProgresRouteImport.update({
+  id: '/program/progres',
+  path: '/program/progres',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgramTemplateRoute = ProgramTemplateRouteImport.update({
+  id: '/program/template',
+  path: '/program/template',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TenagaDataRoute = TenagaDataRouteImport.update({
+  id: '/tenaga/data',
+  path: '/tenaga/data',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TenagaKetersediaanRoute = TenagaKetersediaanRouteImport.update({
+  id: '/tenaga/ketersediaan',
+  path: '/tenaga/ketersediaan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TenagaPenugasanRoute = TenagaPenugasanRouteImport.update({
+  id: '/tenaga/penugasan',
+  path: '/tenaga/penugasan',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/edukasi/harga-akses': typeof EdukasiHargaAksesRoute
+  '/edukasi/katalog': typeof EdukasiKatalogRoute
+  '/edukasi/kategori': typeof EdukasiKategoriRoute
+  '/jadwal/generator': typeof JadwalGeneratorRoute
+  '/jadwal/kalender': typeof JadwalKalenderRoute
+  '/jadwal/kehadiran': typeof JadwalKehadiranRoute
+  '/jadwal/offline': typeof JadwalOfflineRoute
+  '/jadwal/online': typeof JadwalOnlineRoute
+  '/katalog/konsultasi': typeof KatalogKonsultasiRoute
+  '/katalog/penunjang': typeof KatalogPenunjangRoute
+  '/katalog/produk': typeof KatalogProdukRoute
+  '/katalog/program': typeof KatalogProgramRoute
+  '/katalog/promo': typeof KatalogPromoRoute
+  '/pengaturan/audit': typeof PengaturanAuditRoute
+  '/pengaturan/cabang': typeof PengaturanCabangRoute
+  '/pengaturan/konfigurasi-jadwal': typeof PengaturanKonfigurasiJadwalRoute
+  '/pengaturan/konfigurasi-layanan': typeof PengaturanKonfigurasiLayananRoute
+  '/pengaturan/pengguna': typeof PengaturanPenggunaRoute
+  '/pengaturan/template-program': typeof PengaturanTemplateProgramRoute
+  '/penunjang/alkes': typeof PenunjangAlkesRoute
+  '/penunjang/gizi': typeof PenunjangGiziRoute
+  '/penunjang/laboratorium': typeof PenunjangLaboratoriumRoute
+  '/penunjang/obat': typeof PenunjangObatRoute
+  '/pesanan/cicilan': typeof PesananCicilanRoute
+  '/pesanan/daftar': typeof PesananDaftarRoute
+  '/pesanan/pembayaran': typeof PesananPembayaranRoute
+  '/pesanan/refund': typeof PesananRefundRoute
+  '/pesanan/tagihan': typeof PesananTagihanRoute
+  '/peserta/asesmen': typeof PesertaAsesmenRoute
+  '/peserta/daftar': typeof PesertaDaftarRoute
+  '/peserta/detail': typeof PesertaDetailRoute
+  '/peserta/dokumen': typeof PesertaDokumenRoute
+  '/peserta/pendaftaran': typeof PesertaPendaftaranRoute
+  '/program/aktif': typeof ProgramAktifRoute
+  '/program/pendaftaran': typeof ProgramPendaftaranRoute
+  '/program/progres': typeof ProgramProgresRoute
+  '/program/template': typeof ProgramTemplateRoute
+  '/tenaga/data': typeof TenagaDataRoute
+  '/tenaga/ketersediaan': typeof TenagaKetersediaanRoute
+  '/tenaga/penugasan': typeof TenagaPenugasanRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/edukasi/harga-akses': typeof EdukasiHargaAksesRoute
+  '/edukasi/katalog': typeof EdukasiKatalogRoute
+  '/edukasi/kategori': typeof EdukasiKategoriRoute
+  '/jadwal/generator': typeof JadwalGeneratorRoute
+  '/jadwal/kalender': typeof JadwalKalenderRoute
+  '/jadwal/kehadiran': typeof JadwalKehadiranRoute
+  '/jadwal/offline': typeof JadwalOfflineRoute
+  '/jadwal/online': typeof JadwalOnlineRoute
+  '/katalog/konsultasi': typeof KatalogKonsultasiRoute
+  '/katalog/penunjang': typeof KatalogPenunjangRoute
+  '/katalog/produk': typeof KatalogProdukRoute
+  '/katalog/program': typeof KatalogProgramRoute
+  '/katalog/promo': typeof KatalogPromoRoute
+  '/pengaturan/audit': typeof PengaturanAuditRoute
+  '/pengaturan/cabang': typeof PengaturanCabangRoute
+  '/pengaturan/konfigurasi-jadwal': typeof PengaturanKonfigurasiJadwalRoute
+  '/pengaturan/konfigurasi-layanan': typeof PengaturanKonfigurasiLayananRoute
+  '/pengaturan/pengguna': typeof PengaturanPenggunaRoute
+  '/pengaturan/template-program': typeof PengaturanTemplateProgramRoute
+  '/penunjang/alkes': typeof PenunjangAlkesRoute
+  '/penunjang/gizi': typeof PenunjangGiziRoute
+  '/penunjang/laboratorium': typeof PenunjangLaboratoriumRoute
+  '/penunjang/obat': typeof PenunjangObatRoute
+  '/pesanan/cicilan': typeof PesananCicilanRoute
+  '/pesanan/daftar': typeof PesananDaftarRoute
+  '/pesanan/pembayaran': typeof PesananPembayaranRoute
+  '/pesanan/refund': typeof PesananRefundRoute
+  '/pesanan/tagihan': typeof PesananTagihanRoute
+  '/peserta/asesmen': typeof PesertaAsesmenRoute
+  '/peserta/daftar': typeof PesertaDaftarRoute
+  '/peserta/detail': typeof PesertaDetailRoute
+  '/peserta/dokumen': typeof PesertaDokumenRoute
+  '/peserta/pendaftaran': typeof PesertaPendaftaranRoute
+  '/program/aktif': typeof ProgramAktifRoute
+  '/program/pendaftaran': typeof ProgramPendaftaranRoute
+  '/program/progres': typeof ProgramProgresRoute
+  '/program/template': typeof ProgramTemplateRoute
+  '/tenaga/data': typeof TenagaDataRoute
+  '/tenaga/ketersediaan': typeof TenagaKetersediaanRoute
+  '/tenaga/penugasan': typeof TenagaPenugasanRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/edukasi/harga-akses': typeof EdukasiHargaAksesRoute
+  '/edukasi/katalog': typeof EdukasiKatalogRoute
+  '/edukasi/kategori': typeof EdukasiKategoriRoute
+  '/jadwal/generator': typeof JadwalGeneratorRoute
+  '/jadwal/kalender': typeof JadwalKalenderRoute
+  '/jadwal/kehadiran': typeof JadwalKehadiranRoute
+  '/jadwal/offline': typeof JadwalOfflineRoute
+  '/jadwal/online': typeof JadwalOnlineRoute
+  '/katalog/konsultasi': typeof KatalogKonsultasiRoute
+  '/katalog/penunjang': typeof KatalogPenunjangRoute
+  '/katalog/produk': typeof KatalogProdukRoute
+  '/katalog/program': typeof KatalogProgramRoute
+  '/katalog/promo': typeof KatalogPromoRoute
+  '/pengaturan/audit': typeof PengaturanAuditRoute
+  '/pengaturan/cabang': typeof PengaturanCabangRoute
+  '/pengaturan/konfigurasi-jadwal': typeof PengaturanKonfigurasiJadwalRoute
+  '/pengaturan/konfigurasi-layanan': typeof PengaturanKonfigurasiLayananRoute
+  '/pengaturan/pengguna': typeof PengaturanPenggunaRoute
+  '/pengaturan/template-program': typeof PengaturanTemplateProgramRoute
+  '/penunjang/alkes': typeof PenunjangAlkesRoute
+  '/penunjang/gizi': typeof PenunjangGiziRoute
+  '/penunjang/laboratorium': typeof PenunjangLaboratoriumRoute
+  '/penunjang/obat': typeof PenunjangObatRoute
+  '/pesanan/cicilan': typeof PesananCicilanRoute
+  '/pesanan/daftar': typeof PesananDaftarRoute
+  '/pesanan/pembayaran': typeof PesananPembayaranRoute
+  '/pesanan/refund': typeof PesananRefundRoute
+  '/pesanan/tagihan': typeof PesananTagihanRoute
+  '/peserta/asesmen': typeof PesertaAsesmenRoute
+  '/peserta/daftar': typeof PesertaDaftarRoute
+  '/peserta/detail': typeof PesertaDetailRoute
+  '/peserta/dokumen': typeof PesertaDokumenRoute
+  '/peserta/pendaftaran': typeof PesertaPendaftaranRoute
+  '/program/aktif': typeof ProgramAktifRoute
+  '/program/pendaftaran': typeof ProgramPendaftaranRoute
+  '/program/progres': typeof ProgramProgresRoute
+  '/program/template': typeof ProgramTemplateRoute
+  '/tenaga/data': typeof TenagaDataRoute
+  '/tenaga/ketersediaan': typeof TenagaKetersediaanRoute
+  '/tenaga/penugasan': typeof TenagaPenugasanRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/edukasi/harga-akses'
+    | '/edukasi/katalog'
+    | '/edukasi/kategori'
+    | '/jadwal/generator'
+    | '/jadwal/kalender'
+    | '/jadwal/kehadiran'
+    | '/jadwal/offline'
+    | '/jadwal/online'
+    | '/katalog/konsultasi'
+    | '/katalog/penunjang'
+    | '/katalog/produk'
+    | '/katalog/program'
+    | '/katalog/promo'
+    | '/pengaturan/audit'
+    | '/pengaturan/cabang'
+    | '/pengaturan/konfigurasi-jadwal'
+    | '/pengaturan/konfigurasi-layanan'
+    | '/pengaturan/pengguna'
+    | '/pengaturan/template-program'
+    | '/penunjang/alkes'
+    | '/penunjang/gizi'
+    | '/penunjang/laboratorium'
+    | '/penunjang/obat'
+    | '/pesanan/cicilan'
+    | '/pesanan/daftar'
+    | '/pesanan/pembayaran'
+    | '/pesanan/refund'
+    | '/pesanan/tagihan'
+    | '/peserta/asesmen'
+    | '/peserta/daftar'
+    | '/peserta/detail'
+    | '/peserta/dokumen'
+    | '/peserta/pendaftaran'
+    | '/program/aktif'
+    | '/program/pendaftaran'
+    | '/program/progres'
+    | '/program/template'
+    | '/tenaga/data'
+    | '/tenaga/ketersediaan'
+    | '/tenaga/penugasan'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/edukasi/harga-akses'
+    | '/edukasi/katalog'
+    | '/edukasi/kategori'
+    | '/jadwal/generator'
+    | '/jadwal/kalender'
+    | '/jadwal/kehadiran'
+    | '/jadwal/offline'
+    | '/jadwal/online'
+    | '/katalog/konsultasi'
+    | '/katalog/penunjang'
+    | '/katalog/produk'
+    | '/katalog/program'
+    | '/katalog/promo'
+    | '/pengaturan/audit'
+    | '/pengaturan/cabang'
+    | '/pengaturan/konfigurasi-jadwal'
+    | '/pengaturan/konfigurasi-layanan'
+    | '/pengaturan/pengguna'
+    | '/pengaturan/template-program'
+    | '/penunjang/alkes'
+    | '/penunjang/gizi'
+    | '/penunjang/laboratorium'
+    | '/penunjang/obat'
+    | '/pesanan/cicilan'
+    | '/pesanan/daftar'
+    | '/pesanan/pembayaran'
+    | '/pesanan/refund'
+    | '/pesanan/tagihan'
+    | '/peserta/asesmen'
+    | '/peserta/daftar'
+    | '/peserta/detail'
+    | '/peserta/dokumen'
+    | '/peserta/pendaftaran'
+    | '/program/aktif'
+    | '/program/pendaftaran'
+    | '/program/progres'
+    | '/program/template'
+    | '/tenaga/data'
+    | '/tenaga/ketersediaan'
+    | '/tenaga/penugasan'
+  id:
+    | '__root__'
+    | '/'
+    | '/edukasi/harga-akses'
+    | '/edukasi/katalog'
+    | '/edukasi/kategori'
+    | '/jadwal/generator'
+    | '/jadwal/kalender'
+    | '/jadwal/kehadiran'
+    | '/jadwal/offline'
+    | '/jadwal/online'
+    | '/katalog/konsultasi'
+    | '/katalog/penunjang'
+    | '/katalog/produk'
+    | '/katalog/program'
+    | '/katalog/promo'
+    | '/pengaturan/audit'
+    | '/pengaturan/cabang'
+    | '/pengaturan/konfigurasi-jadwal'
+    | '/pengaturan/konfigurasi-layanan'
+    | '/pengaturan/pengguna'
+    | '/pengaturan/template-program'
+    | '/penunjang/alkes'
+    | '/penunjang/gizi'
+    | '/penunjang/laboratorium'
+    | '/penunjang/obat'
+    | '/pesanan/cicilan'
+    | '/pesanan/daftar'
+    | '/pesanan/pembayaran'
+    | '/pesanan/refund'
+    | '/pesanan/tagihan'
+    | '/peserta/asesmen'
+    | '/peserta/daftar'
+    | '/peserta/detail'
+    | '/peserta/dokumen'
+    | '/peserta/pendaftaran'
+    | '/program/aktif'
+    | '/program/pendaftaran'
+    | '/program/progres'
+    | '/program/template'
+    | '/tenaga/data'
+    | '/tenaga/ketersediaan'
+    | '/tenaga/penugasan'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EdukasiHargaAksesRoute: typeof EdukasiHargaAksesRoute
+  EdukasiKatalogRoute: typeof EdukasiKatalogRoute
+  EdukasiKategoriRoute: typeof EdukasiKategoriRoute
+  JadwalGeneratorRoute: typeof JadwalGeneratorRoute
+  JadwalKalenderRoute: typeof JadwalKalenderRoute
+  JadwalKehadiranRoute: typeof JadwalKehadiranRoute
+  JadwalOfflineRoute: typeof JadwalOfflineRoute
+  JadwalOnlineRoute: typeof JadwalOnlineRoute
+  KatalogKonsultasiRoute: typeof KatalogKonsultasiRoute
+  KatalogPenunjangRoute: typeof KatalogPenunjangRoute
+  KatalogProdukRoute: typeof KatalogProdukRoute
+  KatalogProgramRoute: typeof KatalogProgramRoute
+  KatalogPromoRoute: typeof KatalogPromoRoute
+  PengaturanAuditRoute: typeof PengaturanAuditRoute
+  PengaturanCabangRoute: typeof PengaturanCabangRoute
+  PengaturanKonfigurasiJadwalRoute: typeof PengaturanKonfigurasiJadwalRoute
+  PengaturanKonfigurasiLayananRoute: typeof PengaturanKonfigurasiLayananRoute
+  PengaturanPenggunaRoute: typeof PengaturanPenggunaRoute
+  PengaturanTemplateProgramRoute: typeof PengaturanTemplateProgramRoute
+  PenunjangAlkesRoute: typeof PenunjangAlkesRoute
+  PenunjangGiziRoute: typeof PenunjangGiziRoute
+  PenunjangLaboratoriumRoute: typeof PenunjangLaboratoriumRoute
+  PenunjangObatRoute: typeof PenunjangObatRoute
+  PesananCicilanRoute: typeof PesananCicilanRoute
+  PesananDaftarRoute: typeof PesananDaftarRoute
+  PesananPembayaranRoute: typeof PesananPembayaranRoute
+  PesananRefundRoute: typeof PesananRefundRoute
+  PesananTagihanRoute: typeof PesananTagihanRoute
+  PesertaAsesmenRoute: typeof PesertaAsesmenRoute
+  PesertaDaftarRoute: typeof PesertaDaftarRoute
+  PesertaDetailRoute: typeof PesertaDetailRoute
+  PesertaDokumenRoute: typeof PesertaDokumenRoute
+  PesertaPendaftaranRoute: typeof PesertaPendaftaranRoute
+  ProgramAktifRoute: typeof ProgramAktifRoute
+  ProgramPendaftaranRoute: typeof ProgramPendaftaranRoute
+  ProgramProgresRoute: typeof ProgramProgresRoute
+  ProgramTemplateRoute: typeof ProgramTemplateRoute
+  TenagaDataRoute: typeof TenagaDataRoute
+  TenagaKetersediaanRoute: typeof TenagaKetersediaanRoute
+  TenagaPenugasanRoute: typeof TenagaPenugasanRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +575,331 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/edukasi/harga-akses': {
+      id: '/edukasi/harga-akses'
+      path: '/edukasi/harga-akses'
+      fullPath: '/edukasi/harga-akses'
+      preLoaderRoute: typeof EdukasiHargaAksesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/edukasi/katalog': {
+      id: '/edukasi/katalog'
+      path: '/edukasi/katalog'
+      fullPath: '/edukasi/katalog'
+      preLoaderRoute: typeof EdukasiKatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/edukasi/kategori': {
+      id: '/edukasi/kategori'
+      path: '/edukasi/kategori'
+      fullPath: '/edukasi/kategori'
+      preLoaderRoute: typeof EdukasiKategoriRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jadwal/generator': {
+      id: '/jadwal/generator'
+      path: '/jadwal/generator'
+      fullPath: '/jadwal/generator'
+      preLoaderRoute: typeof JadwalGeneratorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jadwal/kalender': {
+      id: '/jadwal/kalender'
+      path: '/jadwal/kalender'
+      fullPath: '/jadwal/kalender'
+      preLoaderRoute: typeof JadwalKalenderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jadwal/kehadiran': {
+      id: '/jadwal/kehadiran'
+      path: '/jadwal/kehadiran'
+      fullPath: '/jadwal/kehadiran'
+      preLoaderRoute: typeof JadwalKehadiranRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jadwal/offline': {
+      id: '/jadwal/offline'
+      path: '/jadwal/offline'
+      fullPath: '/jadwal/offline'
+      preLoaderRoute: typeof JadwalOfflineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jadwal/online': {
+      id: '/jadwal/online'
+      path: '/jadwal/online'
+      fullPath: '/jadwal/online'
+      preLoaderRoute: typeof JadwalOnlineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/katalog/konsultasi': {
+      id: '/katalog/konsultasi'
+      path: '/katalog/konsultasi'
+      fullPath: '/katalog/konsultasi'
+      preLoaderRoute: typeof KatalogKonsultasiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/katalog/penunjang': {
+      id: '/katalog/penunjang'
+      path: '/katalog/penunjang'
+      fullPath: '/katalog/penunjang'
+      preLoaderRoute: typeof KatalogPenunjangRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/katalog/produk': {
+      id: '/katalog/produk'
+      path: '/katalog/produk'
+      fullPath: '/katalog/produk'
+      preLoaderRoute: typeof KatalogProdukRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/katalog/program': {
+      id: '/katalog/program'
+      path: '/katalog/program'
+      fullPath: '/katalog/program'
+      preLoaderRoute: typeof KatalogProgramRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/katalog/promo': {
+      id: '/katalog/promo'
+      path: '/katalog/promo'
+      fullPath: '/katalog/promo'
+      preLoaderRoute: typeof KatalogPromoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pengaturan/audit': {
+      id: '/pengaturan/audit'
+      path: '/pengaturan/audit'
+      fullPath: '/pengaturan/audit'
+      preLoaderRoute: typeof PengaturanAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pengaturan/cabang': {
+      id: '/pengaturan/cabang'
+      path: '/pengaturan/cabang'
+      fullPath: '/pengaturan/cabang'
+      preLoaderRoute: typeof PengaturanCabangRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pengaturan/konfigurasi-jadwal': {
+      id: '/pengaturan/konfigurasi-jadwal'
+      path: '/pengaturan/konfigurasi-jadwal'
+      fullPath: '/pengaturan/konfigurasi-jadwal'
+      preLoaderRoute: typeof PengaturanKonfigurasiJadwalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pengaturan/konfigurasi-layanan': {
+      id: '/pengaturan/konfigurasi-layanan'
+      path: '/pengaturan/konfigurasi-layanan'
+      fullPath: '/pengaturan/konfigurasi-layanan'
+      preLoaderRoute: typeof PengaturanKonfigurasiLayananRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pengaturan/pengguna': {
+      id: '/pengaturan/pengguna'
+      path: '/pengaturan/pengguna'
+      fullPath: '/pengaturan/pengguna'
+      preLoaderRoute: typeof PengaturanPenggunaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pengaturan/template-program': {
+      id: '/pengaturan/template-program'
+      path: '/pengaturan/template-program'
+      fullPath: '/pengaturan/template-program'
+      preLoaderRoute: typeof PengaturanTemplateProgramRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/penunjang/alkes': {
+      id: '/penunjang/alkes'
+      path: '/penunjang/alkes'
+      fullPath: '/penunjang/alkes'
+      preLoaderRoute: typeof PenunjangAlkesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/penunjang/gizi': {
+      id: '/penunjang/gizi'
+      path: '/penunjang/gizi'
+      fullPath: '/penunjang/gizi'
+      preLoaderRoute: typeof PenunjangGiziRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/penunjang/laboratorium': {
+      id: '/penunjang/laboratorium'
+      path: '/penunjang/laboratorium'
+      fullPath: '/penunjang/laboratorium'
+      preLoaderRoute: typeof PenunjangLaboratoriumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/penunjang/obat': {
+      id: '/penunjang/obat'
+      path: '/penunjang/obat'
+      fullPath: '/penunjang/obat'
+      preLoaderRoute: typeof PenunjangObatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pesanan/cicilan': {
+      id: '/pesanan/cicilan'
+      path: '/pesanan/cicilan'
+      fullPath: '/pesanan/cicilan'
+      preLoaderRoute: typeof PesananCicilanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pesanan/daftar': {
+      id: '/pesanan/daftar'
+      path: '/pesanan/daftar'
+      fullPath: '/pesanan/daftar'
+      preLoaderRoute: typeof PesananDaftarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pesanan/pembayaran': {
+      id: '/pesanan/pembayaran'
+      path: '/pesanan/pembayaran'
+      fullPath: '/pesanan/pembayaran'
+      preLoaderRoute: typeof PesananPembayaranRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pesanan/refund': {
+      id: '/pesanan/refund'
+      path: '/pesanan/refund'
+      fullPath: '/pesanan/refund'
+      preLoaderRoute: typeof PesananRefundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pesanan/tagihan': {
+      id: '/pesanan/tagihan'
+      path: '/pesanan/tagihan'
+      fullPath: '/pesanan/tagihan'
+      preLoaderRoute: typeof PesananTagihanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/peserta/asesmen': {
+      id: '/peserta/asesmen'
+      path: '/peserta/asesmen'
+      fullPath: '/peserta/asesmen'
+      preLoaderRoute: typeof PesertaAsesmenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/peserta/daftar': {
+      id: '/peserta/daftar'
+      path: '/peserta/daftar'
+      fullPath: '/peserta/daftar'
+      preLoaderRoute: typeof PesertaDaftarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/peserta/detail': {
+      id: '/peserta/detail'
+      path: '/peserta/detail'
+      fullPath: '/peserta/detail'
+      preLoaderRoute: typeof PesertaDetailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/peserta/dokumen': {
+      id: '/peserta/dokumen'
+      path: '/peserta/dokumen'
+      fullPath: '/peserta/dokumen'
+      preLoaderRoute: typeof PesertaDokumenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/peserta/pendaftaran': {
+      id: '/peserta/pendaftaran'
+      path: '/peserta/pendaftaran'
+      fullPath: '/peserta/pendaftaran'
+      preLoaderRoute: typeof PesertaPendaftaranRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/program/aktif': {
+      id: '/program/aktif'
+      path: '/program/aktif'
+      fullPath: '/program/aktif'
+      preLoaderRoute: typeof ProgramAktifRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/program/pendaftaran': {
+      id: '/program/pendaftaran'
+      path: '/program/pendaftaran'
+      fullPath: '/program/pendaftaran'
+      preLoaderRoute: typeof ProgramPendaftaranRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/program/progres': {
+      id: '/program/progres'
+      path: '/program/progres'
+      fullPath: '/program/progres'
+      preLoaderRoute: typeof ProgramProgresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/program/template': {
+      id: '/program/template'
+      path: '/program/template'
+      fullPath: '/program/template'
+      preLoaderRoute: typeof ProgramTemplateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tenaga/data': {
+      id: '/tenaga/data'
+      path: '/tenaga/data'
+      fullPath: '/tenaga/data'
+      preLoaderRoute: typeof TenagaDataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tenaga/ketersediaan': {
+      id: '/tenaga/ketersediaan'
+      path: '/tenaga/ketersediaan'
+      fullPath: '/tenaga/ketersediaan'
+      preLoaderRoute: typeof TenagaKetersediaanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tenaga/penugasan': {
+      id: '/tenaga/penugasan'
+      path: '/tenaga/penugasan'
+      fullPath: '/tenaga/penugasan'
+      preLoaderRoute: typeof TenagaPenugasanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EdukasiHargaAksesRoute: EdukasiHargaAksesRoute,
+  EdukasiKatalogRoute: EdukasiKatalogRoute,
+  EdukasiKategoriRoute: EdukasiKategoriRoute,
+  JadwalGeneratorRoute: JadwalGeneratorRoute,
+  JadwalKalenderRoute: JadwalKalenderRoute,
+  JadwalKehadiranRoute: JadwalKehadiranRoute,
+  JadwalOfflineRoute: JadwalOfflineRoute,
+  JadwalOnlineRoute: JadwalOnlineRoute,
+  KatalogKonsultasiRoute: KatalogKonsultasiRoute,
+  KatalogPenunjangRoute: KatalogPenunjangRoute,
+  KatalogProdukRoute: KatalogProdukRoute,
+  KatalogProgramRoute: KatalogProgramRoute,
+  KatalogPromoRoute: KatalogPromoRoute,
+  PengaturanAuditRoute: PengaturanAuditRoute,
+  PengaturanCabangRoute: PengaturanCabangRoute,
+  PengaturanKonfigurasiJadwalRoute: PengaturanKonfigurasiJadwalRoute,
+  PengaturanKonfigurasiLayananRoute: PengaturanKonfigurasiLayananRoute,
+  PengaturanPenggunaRoute: PengaturanPenggunaRoute,
+  PengaturanTemplateProgramRoute: PengaturanTemplateProgramRoute,
+  PenunjangAlkesRoute: PenunjangAlkesRoute,
+  PenunjangGiziRoute: PenunjangGiziRoute,
+  PenunjangLaboratoriumRoute: PenunjangLaboratoriumRoute,
+  PenunjangObatRoute: PenunjangObatRoute,
+  PesananCicilanRoute: PesananCicilanRoute,
+  PesananDaftarRoute: PesananDaftarRoute,
+  PesananPembayaranRoute: PesananPembayaranRoute,
+  PesananRefundRoute: PesananRefundRoute,
+  PesananTagihanRoute: PesananTagihanRoute,
+  PesertaAsesmenRoute: PesertaAsesmenRoute,
+  PesertaDaftarRoute: PesertaDaftarRoute,
+  PesertaDetailRoute: PesertaDetailRoute,
+  PesertaDokumenRoute: PesertaDokumenRoute,
+  PesertaPendaftaranRoute: PesertaPendaftaranRoute,
+  ProgramAktifRoute: ProgramAktifRoute,
+  ProgramPendaftaranRoute: ProgramPendaftaranRoute,
+  ProgramProgresRoute: ProgramProgresRoute,
+  ProgramTemplateRoute: ProgramTemplateRoute,
+  TenagaDataRoute: TenagaDataRoute,
+  TenagaKetersediaanRoute: TenagaKetersediaanRoute,
+  TenagaPenugasanRoute: TenagaPenugasanRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

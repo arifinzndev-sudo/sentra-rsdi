@@ -1,4 +1,4 @@
-import { ChevronRight, House, HeartPulse } from "lucide-react";
+import { ChevronRight, House } from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
@@ -148,6 +148,3 @@ function cnActive(activeItem?: unknown) {
     ? "text-sidebar-primary-foreground font-semibold data-[slot=sidebar-group-label]:opacity-100"
     : "text-sidebar-foreground/75 hover:text-sidebar-accent-foreground";
 }
-
-// Re-export agar komponen SidebarMenuSub tetap tersedia bila dipakai pengembangan lanjutan.
-export { SidebarMenuSub, SidebarMenuSubItem, SidebarMenuSubButton, HeartPulse };

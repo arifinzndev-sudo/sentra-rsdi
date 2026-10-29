@@ -26,9 +26,9 @@ export function AppTopbar() {
     const perbarui = () =>
       setTanggal(
         new Intl.DateTimeFormat("id-ID", {
-          weekday: "long",
+          weekday: "short",
           day: "numeric",
-          month: "long",
+          month: "short",
           year: "numeric",
           timeZone: "Asia/Jakarta",
         }).format(new Date()),
@@ -43,9 +43,9 @@ export function AppTopbar() {
       <SidebarTrigger className="-ml-1 text-muted-foreground hover:text-foreground" />
       <Separator orientation="vertical" className="!h-5" />
 
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
+      <Breadcrumb className="min-w-0">
+        <BreadcrumbList className="min-w-0 flex-nowrap">
+          <BreadcrumbItem className="shrink-0">
             <Link to="/" className="text-muted-foreground transition-colors hover:text-foreground">
               Sentra RSDI
             </Link>
@@ -54,23 +54,21 @@ export function AppTopbar() {
             <>
               {found.item.path !== "/" ? (
                 <>
-                  <BreadcrumbSeparator />
-                  <BreadcrumbItem>
-                    <span className="text-muted-foreground">{found.group.title}</span>
+                  <BreadcrumbSeparator className="shrink-0" />
+                  <BreadcrumbItem className="hidden min-w-0 lg:inline-flex">
+                    <span className="truncate text-muted-foreground">{found.group.title}</span>
                   </BreadcrumbItem>
                 </>
               ) : null}
-              {found.group.items.length > 1 ? (
+              {found.group.items.length > 1 || found.item.path === "/" ? (
                 <>
-                  <BreadcrumbSeparator />
-                  <BreadcrumbItem>
-                    <BreadcrumbPage>{found.item.title}</BreadcrumbPage>
+                  <BreadcrumbSeparator className="shrink-0" />
+                  <BreadcrumbItem className="min-w-0">
+                    <BreadcrumbPage className="truncate whitespace-nowrap">
+                      {found.item.path === "/" ? "Dashboard" : found.item.title}
+                    </BreadcrumbPage>
                   </BreadcrumbItem>
                 </>
-              ) : found.item.path === "/" ? (
-                <BreadcrumbItem>
-                  <BreadcrumbPage>Dashboard</BreadcrumbPage>
-                </BreadcrumbItem>
               ) : null}
             </>
           ) : null}
@@ -82,14 +80,14 @@ export function AppTopbar() {
           <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder="Cari peserta, jadwal, tagihan…"
-            className="h-9 w-56 pl-8 lg:w-72"
+            className="h-9 w-48 pl-8 xl:w-64"
             aria-label="Pencarian global"
           />
         </div>
         <Badge variant="outline" className="hidden border-dashed border-warning/50 bg-warning/10 text-warning-foreground sm:inline-flex">
           Data Demo Sintetis
         </Badge>
-        <span className="hidden items-center gap-1.5 text-xs text-muted-foreground lg:flex">
+        <span className="hidden items-center gap-1.5 whitespace-nowrap text-xs text-muted-foreground xl:flex">
           <CalendarClock className="size-3.5" />
           {tanggal || "\u00A0"}
         </span>

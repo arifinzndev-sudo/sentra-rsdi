@@ -10,6 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DliRouteImport } from './routes/dli'
+import { Route as LaporanRouteImport } from './routes/laporan'
+import { Route as MonitoringRouteImport } from './routes/monitoring'
 import { Route as EdukasiHargaAksesRouteImport } from './routes/edukasi/harga-akses'
 import { Route as EdukasiKatalogRouteImport } from './routes/edukasi/katalog'
 import { Route as EdukasiKategoriRouteImport } from './routes/edukasi/kategori'
@@ -54,6 +57,21 @@ import { Route as TenagaPenugasanRouteImport } from './routes/tenaga/penugasan'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DliRoute = DliRouteImport.update({
+  id: '/dli',
+  path: '/dli',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LaporanRoute = LaporanRouteImport.update({
+  id: '/laporan',
+  path: '/laporan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MonitoringRoute = MonitoringRouteImport.update({
+  id: '/monitoring',
+  path: '/monitoring',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EdukasiHargaAksesRoute = EdukasiHargaAksesRouteImport.update({
@@ -262,6 +280,9 @@ const TenagaPenugasanRoute = TenagaPenugasanRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dli': typeof DliRoute
+  '/laporan': typeof LaporanRoute
+  '/monitoring': typeof MonitoringRoute
   '/edukasi/harga-akses': typeof EdukasiHargaAksesRoute
   '/edukasi/katalog': typeof EdukasiKatalogRoute
   '/edukasi/kategori': typeof EdukasiKategoriRoute
@@ -305,6 +326,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dli': typeof DliRoute
+  '/laporan': typeof LaporanRoute
+  '/monitoring': typeof MonitoringRoute
   '/edukasi/harga-akses': typeof EdukasiHargaAksesRoute
   '/edukasi/katalog': typeof EdukasiKatalogRoute
   '/edukasi/kategori': typeof EdukasiKategoriRoute
@@ -349,6 +373,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dli': typeof DliRoute
+  '/laporan': typeof LaporanRoute
+  '/monitoring': typeof MonitoringRoute
   '/edukasi/harga-akses': typeof EdukasiHargaAksesRoute
   '/edukasi/katalog': typeof EdukasiKatalogRoute
   '/edukasi/kategori': typeof EdukasiKategoriRoute
@@ -394,6 +421,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/dli'
+    | '/laporan'
+    | '/monitoring'
     | '/edukasi/harga-akses'
     | '/edukasi/katalog'
     | '/edukasi/kategori'
@@ -437,6 +467,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/dli'
+    | '/laporan'
+    | '/monitoring'
     | '/edukasi/harga-akses'
     | '/edukasi/katalog'
     | '/edukasi/kategori'
@@ -480,6 +513,9 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/dli'
+    | '/laporan'
+    | '/monitoring'
     | '/edukasi/harga-akses'
     | '/edukasi/katalog'
     | '/edukasi/kategori'
@@ -524,6 +560,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DliRoute: typeof DliRoute
+  LaporanRoute: typeof LaporanRoute
+  MonitoringRoute: typeof MonitoringRoute
   EdukasiHargaAksesRoute: typeof EdukasiHargaAksesRoute
   EdukasiKatalogRoute: typeof EdukasiKatalogRoute
   EdukasiKategoriRoute: typeof EdukasiKategoriRoute
@@ -573,6 +612,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dli': {
+      id: '/dli'
+      path: '/dli'
+      fullPath: '/dli'
+      preLoaderRoute: typeof DliRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/laporan': {
+      id: '/laporan'
+      path: '/laporan'
+      fullPath: '/laporan'
+      preLoaderRoute: typeof LaporanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/monitoring': {
+      id: '/monitoring'
+      path: '/monitoring'
+      fullPath: '/monitoring'
+      preLoaderRoute: typeof MonitoringRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/edukasi/harga-akses': {
@@ -860,6 +920,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DliRoute: DliRoute,
+  LaporanRoute: LaporanRoute,
+  MonitoringRoute: MonitoringRoute,
   EdukasiHargaAksesRoute: EdukasiHargaAksesRoute,
   EdukasiKatalogRoute: EdukasiKatalogRoute,
   EdukasiKategoriRoute: EdukasiKategoriRoute,

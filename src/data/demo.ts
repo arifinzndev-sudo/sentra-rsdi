@@ -270,6 +270,8 @@ export const TUGAS_HARI_INI: TugasOperasional[] = [
   { id: "T4", judul: "Tindak lanjut sesi dijadwalkan ulang — Agus Wijaya", kategori: "Tindak Lanjut", prioritas: "Sedang", tenggat: "Besok", selesai: false },
   { id: "T5", judul: "Sahkan tarif promo DLC1 (menunggu manajemen)", kategori: "Pembayaran", prioritas: "Sedang", tenggat: "27 Okt", selesai: false },
   { id: "T6", judul: "Konfirmasi alamat & PIC cabang Jakarta Utara", kategori: "Pendaftaran", prioritas: "Rendah", tenggat: "30 Okt", selesai: false },
+  { id: "T7", judul: "Kirim hasil lab ke Advisor — Budi Santoso", kategori: "Tindak Lanjut", prioritas: "Tinggi", tenggat: "28 Okt (terlambat)", selesai: false },
+  { id: "T8", judul: "Jadwalkan ulang konsultasi gizi — Maya Kusumaningrum", kategori: "Tindak Lanjut", prioritas: "Tinggi", tenggat: "29 Okt (terlambat)", selesai: false },
 ];
 
 /** Pendaftaran peserta baru per bulan (demo). */
@@ -313,13 +315,104 @@ export const CABANG_DEMO = [
   { kode: "CBG-JU", nama: "Jakarta Utara", alamat: "Perlu konfirmasi", pic: "Perlu konfirmasi", status: "Perlu konfirmasi" },
 ];
 
-/** Ringkasan KPI dashboard (demo). */
+/** Ringkasan KPI dashboard (simulasi, konsisten dengan data demo lain di file ini). */
 export const RINGKASAN_DASHBOARD = {
-  pesertaAktif: 12,
-  pesertaBaruBulanIni: 5,
-  sesiHariIni: 5,
-  programBerjalan: 4,
+  totalPesertaTerdaftar: 46,
+  pesertaProgramAktif: 12,
+  asesmenBelumLengkap: 3,
+  jadwalHariIni: 5,
+  sesiMenungguKonfirmasi: 2,
+  tugasBelumSelesai: 8,
+  pesananBelumSelesai: 4,
   tagihanBelumLunas: 5,
   nilaiTagihanBelumLunas: 9_300_000,
-  tugasTerbuka: 6,
 };
+
+/** Sesi yang menunggu konfirmasi Peserta/tenaga (simulasi). */
+export const SESI_MENUNGGU_KONFIRMASI = [
+  { id: "SK1", jam: "Kamis 10.00", judul: "Konsultasi Online", peserta: "Lilis Suryani", tenaga: "Eko Yudho Tamtomo", menunggu: "Konfirmasi Peserta" },
+  { id: "SK2", jam: "Jumat 14.00", judul: "Sesi Coaching DLC2", peserta: "Ratna Dewi", tenaga: "Mulyahadi Kusumah", menunggu: "Konfirmasi Tenaga" },
+];
+
+/** Ketersediaan dan beban Advisor/Pendamping hari ini (simulasi). */
+export interface JadwalTenagaHariIni {
+  nama: string;
+  peran: "Advisor Diabetes" | "Pendamping Peserta";
+  sesiHariIni: number;
+  sesiBerikutnya: string;
+  status: "Sedang Sesi" | "Tersedia" | "Selesai";
+}
+
+export const JADWAL_TENAGA_HARI_INI: JadwalTenagaHariIni[] = [
+  { nama: "Eko Yudho Tamtomo", peran: "Advisor Diabetes", sesiHariIni: 3, sesiBerikutnya: "16.00", status: "Sedang Sesi" },
+  { nama: "Arifin Sobari", peran: "Advisor Diabetes", sesiHariIni: 2, sesiBerikutnya: "13.00", status: "Sedang Sesi" },
+  { nama: "Mulyahadi Kusumah", peran: "Advisor Diabetes", sesiHariIni: 1, sesiBerikutnya: "15.00", status: "Tersedia" },
+  { nama: "Victoria Mery", peran: "Pendamping Peserta", sesiHariIni: 4, sesiBerikutnya: "13.00", status: "Sedang Sesi" },
+  { nama: "Abidah Assolihat", peran: "Pendamping Peserta", sesiHariIni: 3, sesiBerikutnya: "—", status: "Selesai" },
+];
+
+/** Peserta yang memerlukan tindak lanjut (simulasi). */
+export interface PesertaTindakLanjut {
+  id: string;
+  nama: string;
+  hal: string;
+  kategori: "Asesmen" | "Pembayaran" | "Penugasan" | "Jadwal";
+  prioritas: "Tinggi" | "Sedang";
+  tenggat: string;
+}
+
+export const PESERTA_TINDAK_LANJUT: PesertaTindakLanjut[] = [
+  { id: "PST-BDG-0003", nama: "Ratna Dewi", hal: "Asesmen awal belum lengkap & pembayaran menunggu verifikasi", kategori: "Asesmen", prioritas: "Tinggi", tenggat: "Hari ini" },
+  { id: "PST-JKT-0006", nama: "Hendra Gunawan", hal: "Belum mendapat Advisor, tagihan belum lunas", kategori: "Penugasan", prioritas: "Tinggi", tenggat: "Hari ini" },
+  { id: "PST-BDG-0002", nama: "Budi Santoso", hal: "Angsuran 2 dari 4 jatuh tempo 2 Nov", kategori: "Pembayaran", prioritas: "Sedang", tenggat: "2 Nov" },
+  { id: "PST-JKT-0004", nama: "Agus Wijaya", hal: "Sesi 16.00 dijadwalkan ulang, perlu persetujuan jadwal baru", kategori: "Jadwal", prioritas: "Sedang", tenggat: "Besok" },
+  { id: "PST-BDG-0005", nama: "Maya Kusumaningrum", hal: "Konsultasi gizi belum terjadwal setelah hasil lab", kategori: "Jadwal", prioritas: "Sedang", tenggat: "31 Okt" },
+];
+
+/** Ringkasan Program Peserta yang berjalan (simulasi). */
+export interface RingkasanProgram {
+  program: string;
+  pesertaAktif: number;
+  sesiTerlaksana: number;
+  sesiTotal: number;
+  status: "Berjalan" | "Menunggu Mulai";
+}
+
+export const RINGKASAN_PROGRAM: RingkasanProgram[] = [
+  { program: "DLC 1 — Diabetes Lifestyle Coaching", pesertaAktif: 5, sesiTerlaksana: 18, sesiTotal: 24, status: "Berjalan" },
+  { program: "DLC 2 — Diabetes Lifestyle Coaching", pesertaAktif: 3, sesiTerlaksana: 9, sesiTotal: 20, status: "Berjalan" },
+  { program: "DLI — Diabetes Lifestyle Immersion", pesertaAktif: 2, sesiTerlaksana: 11, sesiTotal: 15, status: "Berjalan" },
+  { program: "Konsultasi Online & Offline", pesertaAktif: 2, sesiTerlaksana: 14, sesiTotal: 20, status: "Berjalan" },
+  { program: "DLI Angkatan November (paket 7 hari)", pesertaAktif: 0, sesiTerlaksana: 0, sesiTotal: 21, status: "Menunggu Mulai" },
+];
+
+/** Permintaan layanan penunjang (simulasi). */
+export const PERMINTAAN_PENUNJANG = [
+  { jenis: "Laboratorium", baru: 3, diproses: 2, keterangan: "2 hasil menunggu unggah", path: "/penunjang/laboratorium" as const },
+  { jenis: "Diet & Konsultasi Gizi", baru: 2, diproses: 1, keterangan: "1 jadwal menunggu konfirmasi", path: "/penunjang/gizi" as const },
+  { jenis: "Obat", baru: 4, diproses: 3, keterangan: "1 menunggu persetujuan tenaga", path: "/penunjang/obat" as const },
+  { jenis: "Alat Kesehatan", baru: 1, diproses: 1, keterangan: "Stok glucometer cukup", path: "/penunjang/alkes" as const },
+];
+
+/** Aktivitas operasional terbaru (simulasi). */
+export const AKTIVITAS_TERBARU = [
+  { waktu: "10.42", pengguna: "Admin Sistem", aksi: "Memverifikasi pembayaran INV-2026-0145 (Lunas)", tipe: "Pembayaran" },
+  { waktu: "10.15", pengguna: "Eko Yudho Tamtomo", aksi: "Menyelesaikan sesi Konsultasi Online — Siti Nurhaliza", tipe: "Sesi" },
+  { waktu: "09.58", pengguna: "Koordinator Pendampingan", aksi: "Menugaskan Pendamping Abidah Assolihat ke DLC1 — Lilis Suryani", tipe: "Penugasan" },
+  { waktu: "09.30", pengguna: "Petugas Lab", aksi: "Mengunggah hasil lab Budi Santoso", tipe: "Penunjang" },
+  { waktu: "08.47", pengguna: "Admin Layanan", aksi: "Mendaftarkan Peserta baru Hendra Gunawan (Jakarta Utara)", tipe: "Pendaftaran" },
+];
+
+/** Peringatan jadwal bentrok (simulasi). */
+export const JADWAL_BENTROK = [
+  { jam: "15.00", judul: "Arahan Online DLI — Kelompok Immersion", tenaga: "Mulyahadi Kusumah", detail: "Bentrok dengan ketersediaan tenaga 15.00–16.00 yang dipakai konsultasi 1-on-1" },
+  { jam: "10.00", judul: "Sesi Coaching DLC1 (Kelompok A)", tenaga: "Arifin Sobari", detail: "Ruang Edukasi terpakai sesi Kelas Daring pada rentang yang sama" },
+];
+
+/** Notifikasi demo pada topbar (simulasi). */
+export const NOTIFIKASI_DEMO = [
+  { id: "N1", judul: "Pembayaran menunggu verifikasi", detail: "INV-2026-0143 — Ratna Dewi (DLC2)", path: "/pesanan/pembayaran" as const, baru: true },
+  { id: "N2", judul: "Hasil laboratorium tersedia", detail: "Budi Santoso — perlu ditinjau Advisor", path: "/penunjang/laboratorium" as const, baru: true },
+  { id: "N3", judul: "Sesi dijadwalkan ulang", detail: "Agus Wijaya — Konsultasi Offline 16.00", path: "/jadwal/kehadiran" as const, baru: false },
+  { id: "N4", judul: "Tarif promo DLC1 masih berstatus Usulan", detail: "Menunggu persetujuan manajemen", path: "/katalog/promo" as const, baru: false },
+];

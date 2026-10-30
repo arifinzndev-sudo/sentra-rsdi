@@ -3,11 +3,11 @@ import { StageBadge } from "@/components/status-badge";
 
 interface PageHeaderProps {
   title: string;
-  description?: string;
+  description?: string | undefined;
   /** Nomor tahap modul; bila diisi menampilkan badge tahap. */
-  stage?: number;
+  stage?: number | undefined;
   actions?: React.ReactNode;
-  className?: string;
+  className?: string | undefined;
 }
 
 export function PageHeader({ title, description, stage, actions, className }: PageHeaderProps) {

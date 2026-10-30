@@ -64,13 +64,13 @@ export function AppSidebar() {
 
       <SidebarContent className="scroll-area-admin">
         {MENU_GROUPS.map((group) => {
-          const hasChildren = group.items.length > 1 || group.items[0].path !== "/";
+          const hasChildren = group.items.length > 1 || (group.items[0]?.path ?? "") !== "/";
           const activeItem = group.items.find((item) => isActivePath(item.path, pathname));
 
           return (
             <Collapsible
               key={group.title}
-              open={openGroups[group.title]}
+              open={openGroups[group.title] ?? false}
               onOpenChange={(open) => setOpenGroups((prev) => ({ ...prev, [group.title]: open }))}
               className="group/collapsible"
             >

@@ -8,3 +8,12 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+<!-- LOVABLE:AGENT-RULES -->
+## Aturan Struktur Sentra RSDI
+- Kerangka admin: `src/components/app-shell.tsx` (sidebar + topbar) dipasang di `__root.tsx` sekitar `<Outlet />`; jangan buat layout `_app`.
+- Konfigurasi menu ada di `src/lib/menu.ts` (13 grup, path + nomor tahap); menambah halaman baru berarti menambah item menu + file rute + entri di `src/data/pages.ts`.
+- Halaman placeholder memakai `PlaceholderPage` dengan `pageHead(path)` untuk metadata; setiap rute wajib punya `head()` sendiri.
+- Data demo sintetis terpusat di `src/data/demo.ts`; jangan menaruh data kesehatan nyata, nomor HP, atau email personel di sana.
+- Semua warna memakai token oklch di `src/styles.css` (navy primer, hijau aksen); komponen tidak menulis warna literal.
+- Status memakai `StatusBadge`; pemetaan status→warna terpusat di `src/components/status-badge.tsx`.

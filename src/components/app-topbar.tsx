@@ -132,11 +132,10 @@ function MenuSearch() {
       {fokus && hasil.length > 0 ? (
         <div className="absolute right-0 top-11 z-30 w-72 overflow-hidden rounded-xl border border-border bg-popover p-1.5 shadow-lg">
           {hasil.map((item) => (
-            <button
+            <Link
               key={item.path}
-              type="button"
-              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm hover:bg-accent"
-              onMouseDown={(e) => e.preventDefault()}
+              to={item.path}
+              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm transition-colors hover:bg-accent"
               onClick={() => {
                 setQuery("");
                 setFokus(false);
@@ -147,11 +146,7 @@ function MenuSearch() {
                 <span className="block truncate text-xs text-muted-foreground">{item.grup}</span>
               </span>
               <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
-              {/* Navigasi memakai overlay Link agar tetap memakai router. */}
-              <Link to={item.path} className="absolute inset-0 opacity-0" aria-hidden tabIndex={-1}>
-                {item.title}
-              </Link>
-            </button>
+            </Link>
           ))}
         </div>
       ) : null}

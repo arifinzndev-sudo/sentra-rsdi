@@ -23,12 +23,19 @@ const STATUS_TONE: Record<string, ToneStatus> = {
   "Belum Lunas": "warning",
   Cicilan: "info",
   "Menunggu Verifikasi": "neutral",
-  // Sesi
+  // Sesi & konfirmasi
   Terjadwal: "info",
   Berlangsung: "success",
   Terlaksana: "muted",
   "Dijadwalkan Ulang": "warning",
   Dibatalkan: "danger",
+  "Sedang Sesi": "info",
+  Tersedia: "success",
+  "Konfirmasi Peserta": "warning",
+  "Konfirmasi Tenaga": "warning",
+  // Program
+  Berjalan: "success",
+  "Menunggu Mulai": "muted",
   // Tarif
   Usulan: "warning",
   "Perlu Keputusan": "neutral",

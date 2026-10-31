@@ -67,6 +67,12 @@ function DashboardPage() {
         description={`Ringkasan operasional hari ini · ${formatTanggal(new Date())} WIB · seluruh angka adalah data simulasi`}
         actions={
           <Modal
+            trigger={
+              <Button size="sm" className="hidden sm:inline-flex">
+                <UserPlus className="size-4" />
+                Daftarkan Peserta
+              </Button>
+            }
             title="Pendaftaran Peserta"
             description="Modul pendaftaran Peserta dibangun pada Tahap 2. Pratinjau halamannya sudah tersedia dengan data simulasi."
             footer={
@@ -80,12 +86,6 @@ function DashboardPage() {
               registrasi per cabang akan tersedia di halaman tersebut.
             </p>
           </Modal>
-          <Button asChild size="sm" className="hidden sm:inline-flex">
-            <span>
-              <UserPlus className="size-4" />
-              Daftarkan Peserta
-            </span>
-          </Button>
         }
       />
 

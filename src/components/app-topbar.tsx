@@ -104,6 +104,13 @@ function MenuSearch() {
   const [query, setQuery] = useState("");
   const [fokus, setFokus] = useState(false);
   const bungkusRef = useRef<HTMLDivElement>(null);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  // Bersihkan kotak pencarian setelah berpindah halaman.
+  useEffect(() => {
+    setQuery("");
+    setFokus(false);
+  }, [pathname]);
 
   const hasil = query.trim()
     ? SEMUA_ITEM.filter((item) =>

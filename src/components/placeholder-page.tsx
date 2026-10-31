@@ -33,7 +33,7 @@ export function PlaceholderPage({ pageKey }: { pageKey: string }) {
             <CardHeader className="pb-3">
               <CardTitle className="text-base">Pratinjau Data Demo</CardTitle>
               <p className="text-xs text-muted-foreground">
-                Contoh tampilan memakai data demo sintetis — bukan data nyata.
+                Contoh tampilan memakai data simulasi — bukan data nyata.
               </p>
             </CardHeader>
             <CardContent>{renderDemoTable(config.demo)}</CardContent>

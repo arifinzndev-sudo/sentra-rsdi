@@ -17,3 +17,5 @@
 - Data demo sintetis terpusat di `src/data/demo.ts`; jangan menaruh data kesehatan nyata, nomor HP, atau email personel di sana.
 - Semua warna memakai token oklch di `src/styles.css` (navy primer, hijau aksen); komponen tidak menulis warna literal.
 - Status memakai `StatusBadge`; pemetaan status→warna terpusat di `src/components/status-badge.tsx`.
+- Komponen reusable ada di `src/components/common/`: DataTable (cari/filter/paginasi), EmptyState, ErrorState, LoadingState/TableSkeleton, ConfirmDialog, Modal, TextField/SelectField. Gunakan komponen ini, jangan membuat tabel/formulir ad hoc per modul.
+- Selama backend belum terhubung, tampilkan penanda "Data Simulasi" (topbar & dashboard); kartu/tombol harus punya aksi nyata; angka demo harus konsisten dengan `src/data/demo.ts` (dites di `src/test/data-konsisten.test.ts`).

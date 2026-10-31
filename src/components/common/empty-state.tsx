@@ -4,10 +4,10 @@ import { cn } from "@/lib/utils";
 
 interface EmptyStateProps {
   title: string;
-  description?: string;
+  description?: string | undefined;
   action?: React.ReactNode;
-  icon?: React.ComponentType<{ className?: string }>;
-  className?: string;
+  icon?: React.ComponentType<{ className?: string }> | undefined;
+  className?: string | undefined;
 }
 
 /** Tampilan kosong standar untuk tabel dan daftar modul. */

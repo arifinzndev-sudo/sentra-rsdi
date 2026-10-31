@@ -130,7 +130,7 @@ export function AppSidebar() {
           </span>
           <span className="min-w-0">
             <span className="block truncate text-xs font-semibold text-sidebar-accent-foreground">Admin Sistem</span>
-            <span className="block truncate text-[10px] text-sidebar-foreground/70">Bandung · Data Demo</span>
+            <span className="block truncate text-[10px] text-sidebar-foreground/70">Bandung · Data Simulasi</span>
           </span>
         </div>
       </SidebarFooter>

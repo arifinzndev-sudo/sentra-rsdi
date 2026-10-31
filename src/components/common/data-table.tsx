@@ -36,15 +36,15 @@ interface DataTableProps<T> {
   rows: T[];
   rowKey: (row: T) => string;
   /** Teks baris yang dicari saat pengguna mengetik. */
-  searchText?: (row: T) => string;
-  searchPlaceholder?: string;
-  filters?: DataTableFilter<T>[];
-  pageSize?: number;
-  isLoading?: boolean;
-  emptyTitle?: string;
-  emptyDescription?: string;
+  searchText?: ((row: T) => string) | undefined;
+  searchPlaceholder?: string | undefined;
+  filters?: DataTableFilter<T>[] | undefined;
+  pageSize?: number | undefined;
+  isLoading?: boolean | undefined;
+  emptyTitle?: string | undefined;
+  emptyDescription?: string | undefined;
   emptyAction?: React.ReactNode;
-  className?: string;
+  className?: string | undefined;
 }
 
 /**

@@ -416,3 +416,172 @@ export const NOTIFIKASI_DEMO = [
   { id: "N3", judul: "Sesi dijadwalkan ulang", detail: "Agus Wijaya — Konsultasi Offline 16.00", path: "/jadwal/kehadiran" as const, baru: false },
   { id: "N4", judul: "Tarif promo DLC1 masih berstatus Usulan", detail: "Menunggu persetujuan manajemen", path: "/katalog/promo" as const, baru: false },
 ];
+
+// =====================================================================
+// Modul Peserta & Asesmen Awal (Tahap 2) — seluruh data di bawah ini
+// adalah data simulasi sintetis: nama fiktif, nomor WhatsApp fiktif
+// (pola 08xx-0000-XXXX), tanpa data kesehatan nyata.
+// =====================================================================
+
+export type StatusAsesmen = "Draft" | "Menunggu Verifikasi" | "Perlu Dilengkapi" | "Terverifikasi" | "Belum Mulai";
+
+/** Baris Daftar Peserta (Tahap 2). */
+export interface PesertaDaftarDemo {
+  /** Nomor peserta / internal ID — identitas utama, bukan nama. */
+  id: string;
+  namaKtp: string;
+  wa: string;
+  jenisKelamin: "Laki-laki" | "Perempuan";
+  tglLahir: string;
+  tglPendaftaran: string;
+  statusAsesmen: StatusAsesmen;
+  /** "—" bila belum mengikuti program. */
+  programAktif: string;
+  /** "—" bila belum ditugaskan. */
+  advisor: string;
+  pendamping: string;
+  status: StatusPeserta;
+  cabang: string;
+  usia: number;
+}
+
+export const PESERTA_DAFTAR_DEMO: PesertaDaftarDemo[] = [
+  { id: "PST-BDG-0001", namaKtp: "Siti Nurhaliza", wa: "0812-0000-0101", jenisKelamin: "Perempuan", tglLahir: "1978-03-14", tglPendaftaran: "2026-10-05", statusAsesmen: "Terverifikasi", programAktif: "DLC 1 — Diabetes Lifestyle Coaching", advisor: "Eko Yudho Tamtomo", pendamping: "Victoria Mery", status: "Aktif", cabang: "Bandung", usia: 48 },
+  { id: "PST-BDG-0002", namaKtp: "Budi Santoso", wa: "0812-0000-0102", jenisKelamin: "Laki-laki", tglLahir: "1971-07-02", tglPendaftaran: "2026-10-12", statusAsesmen: "Menunggu Verifikasi", programAktif: "DLI — Diabetes Lifestyle Immersion", advisor: "Arifin Sobari", pendamping: "Abidah Assolihat", status: "Aktif", cabang: "Bandung", usia: 55 },
+  { id: "PST-BDG-0003", namaKtp: "Ratna Dewi", wa: "0812-0000-0103", jenisKelamin: "Perempuan", tglLahir: "1985-11-20", tglPendaftaran: "2026-10-21", statusAsesmen: "Perlu Dilengkapi", programAktif: "DLC 2 — Diabetes Lifestyle Coaching", advisor: "Mulyahadi Kusumah", pendamping: "Victoria Mery", status: "Asesmen", cabang: "Bandung", usia: 41 },
+  { id: "PST-JKT-0004", namaKtp: "Agus Wijaya", wa: "0813-0000-0104", jenisKelamin: "Laki-laki", tglLahir: "1966-01-30", tglPendaftaran: "2026-09-28", statusAsesmen: "Terverifikasi", programAktif: "Konsultasi Online", advisor: "Arifin Sobari", pendamping: "—", status: "Aktif", cabang: "Jakarta Utara", usia: 60 },
+  { id: "PST-BDG-0005", namaKtp: "Maya Kusumaningrum", wa: "0812-0000-0105", jenisKelamin: "Perempuan", tglLahir: "1989-05-08", tglPendaftaran: "2026-09-15", statusAsesmen: "Terverifikasi", programAktif: "DLI — Diabetes Lifestyle Immersion", advisor: "Eko Yudho Tamtomo", pendamping: "Abidah Assolihat", status: "Aktif", cabang: "Bandung", usia: 37 },
+  { id: "PST-JKT-0006", namaKtp: "Hendra Gunawan", wa: "0815-0000-0106", jenisKelamin: "Laki-laki", tglLahir: "1974-09-17", tglPendaftaran: "2026-10-24", statusAsesmen: "Draft", programAktif: "—", advisor: "—", pendamping: "—", status: "Menunggu", cabang: "Jakarta Utara", usia: 52 },
+  { id: "PST-BDG-0007", namaKtp: "Lilis Suryani", wa: "0812-0000-0107", jenisKelamin: "Perempuan", tglLahir: "1981-02-11", tglPendaftaran: "2026-10-02", statusAsesmen: "Terverifikasi", programAktif: "DLC 1 — Diabetes Lifestyle Coaching", advisor: "Mulyahadi Kusumah", pendamping: "Victoria Mery", status: "Aktif", cabang: "Bandung", usia: 45 },
+  { id: "PST-BDG-0008", namaKtp: "Darmawan Setiawan", wa: "0812-0000-0108", jenisKelamin: "Laki-laki", tglLahir: "1963-06-25", tglPendaftaran: "2026-08-11", statusAsesmen: "Terverifikasi", programAktif: "DLC 2 — Diabetes Lifestyle Coaching", advisor: "Arifin Sobari", pendamping: "Abidah Assolihat", status: "Selesai", cabang: "Bandung", usia: 63 },
+  { id: "PST-BDG-0009", namaKtp: "Rina Marlina", wa: "0812-0000-0109", jenisKelamin: "Perempuan", tglLahir: "1982-04-03", tglPendaftaran: "2026-10-28", statusAsesmen: "Draft", programAktif: "—", advisor: "—", pendamping: "—", status: "Menunggu", cabang: "Bandung", usia: 44 },
+  { id: "PST-JKT-0010", namaKtp: "Yusuf Pranata", wa: "0813-0000-0110", jenisKelamin: "Laki-laki", tglLahir: "1976-12-09", tglPendaftaran: "2026-10-18", statusAsesmen: "Terverifikasi", programAktif: "Konsultasi Online", advisor: "Eko Yudho Tamtomo", pendamping: "—", status: "Aktif", cabang: "Jakarta Utara", usia: 50 },
+  { id: "PST-BDG-0011", namaKtp: "Diah Permata", wa: "0812-0000-0111", jenisKelamin: "Perempuan", tglLahir: "1987-08-21", tglPendaftaran: "2026-10-19", statusAsesmen: "Terverifikasi", programAktif: "DLC 1 — Diabetes Lifestyle Coaching", advisor: "Eko Yudho Tamtomo", pendamping: "Victoria Mery", status: "Aktif", cabang: "Bandung", usia: 39 },
+];
+
+/** Jumlah peserta yang asesmennya belum selesai (Draft / Perlu Dilengkapi / Belum Mulai). */
+export const ASESMEN_BELUM_LENGKAP = PESERTA_DAFTAR_DEMO.filter(
+  (p) => p.statusAsesmen === "Draft" || p.statusAsesmen === "Perlu Dilengkapi" || p.statusAsesmen === "Belum Mulai",
+).length;
+
+/** Dokumen peserta — hanya metadata; file disimpan privat setelah backend terhubung. */
+export type JenisDokumenPeserta =
+  | "KTP"
+  | "Foto GDP"
+  | "Foto GD 2 Jam PP"
+  | "Foto GD Sewaktu"
+  | "Foto Luka"
+  | "Hasil Laboratorium"
+  | "Persetujuan Layanan";
+
+export type StatusVerifikasiDokumen = "Terverifikasi" | "Menunggu Verifikasi" | "Ditolak";
+
+export interface DokumenPesertaDemo {
+  id: string;
+  pesertaId: string;
+  jenis: JenisDokumenPeserta;
+  namaFile: string;
+  ukuranKb: number;
+  diunggah: string;
+  pengunggah: string;
+  statusVerifikasi: StatusVerifikasiDokumen;
+  /** Keterangan pembatasan akses per peran. */
+  akses: string;
+}
+
+export const DOKUMEN_PESERTA_DEMO: DokumenPesertaDemo[] = [
+  { id: "DOC-001", pesertaId: "PST-BDG-0001", jenis: "KTP", namaFile: "ktp-siti-nurhaliza.jpg", ukuranKb: 412, diunggah: "2026-10-05 09.20", pengunggah: "Admin Layanan", statusVerifikasi: "Terverifikasi", akses: "Admin & Koordinator Cabang" },
+  { id: "DOC-002", pesertaId: "PST-BDG-0001", jenis: "Foto GDP", namaFile: "gdp-siti-nurhaliza.png", ukuranKb: 640, diunggah: "2026-10-06 07.05", pengunggah: "Siti Nurhaliza (via Admin)", statusVerifikasi: "Terverifikasi", akses: "Terbatas: Advisor, Klinis, Admin" },
+  { id: "DOC-003", pesertaId: "PST-BDG-0001", jenis: "Foto GD 2 Jam PP", namaFile: "gd2pp-siti-nurhaliza.png", ukuranKb: 588, diunggah: "2026-10-06 09.40", pengunggah: "Siti Nurhaliza (via Admin)", statusVerifikasi: "Terverifikasi", akses: "Terbatas: Advisor, Klinis, Admin" },
+  { id: "DOC-004", pesertaId: "PST-BDG-0001", jenis: "Persetujuan Layanan", namaFile: "persetujuan-dlc1-siti.pdf.png", ukuranKb: 320, diunggah: "2026-10-05 09.25", pengunggah: "Admin Layanan", statusVerifikasi: "Terverifikasi", akses: "Admin & Koordinator Cabang" },
+  { id: "DOC-005", pesertaId: "PST-BDG-0002", jenis: "Foto GDP", namaFile: "gdp-budi-santoso.jpg", ukuranKb: 710, diunggah: "2026-10-27 06.50", pengunggah: "Budi Santoso (via Admin)", statusVerifikasi: "Menunggu Verifikasi", akses: "Terbatas: Advisor, Klinis, Admin" },
+  { id: "DOC-006", pesertaId: "PST-BDG-0002", jenis: "Foto GD Sewaktu", namaFile: "gds-budi-santoso.jpg", ukuranKb: 695, diunggah: "2026-10-27 15.10", pengunggah: "Budi Santoso (via Admin)", statusVerifikasi: "Menunggu Verifikasi", akses: "Terbatas: Advisor, Klinis, Admin" },
+  { id: "DOC-007", pesertaId: "PST-BDG-0003", jenis: "Foto GD Sewaktu", namaFile: "gds-ratna-dewi.webp", ukuranKb: 502, diunggah: "2026-10-29 13.40", pengunggah: "Ratna Dewi (via Admin)", statusVerifikasi: "Menunggu Verifikasi", akses: "Terbatas: Advisor, Klinis, Admin" },
+  { id: "DOC-008", pesertaId: "PST-BDG-0003", jenis: "KTP", namaFile: "ktp-ratna-dewi.jpg", ukuranKb: 388, diunggah: "2026-10-21 10.15", pengunggah: "Admin Layanan", statusVerifikasi: "Terverifikasi", akses: "Admin & Koordinator Cabang" },
+  { id: "DOC-009", pesertaId: "PST-BDG-0005", jenis: "Hasil Laboratorium", namaFile: "lab-maya-kusumaningrum.jpg", ukuranKb: 980, diunggah: "2026-10-20 11.30", pengunggah: "Petugas Lab", statusVerifikasi: "Terverifikasi", akses: "Terbatas: Advisor, Klinis, Admin" },
+  { id: "DOC-010", pesertaId: "PST-JKT-0004", jenis: "Persetujuan Layanan", namaFile: "persetujuan-konsultasi-agus.png", ukuranKb: 260, diunggah: "2026-09-28 08.45", pengunggah: "Admin Layanan", statusVerifikasi: "Terverifikasi", akses: "Admin & Koordinator Cabang" },
+];
+
+/** Isi asesmen awal untuk sebagian peserta (simulasi); peserta tanpa entri berarti belum mengisi. */
+export interface AsesmenDemo {
+  pesertaId: string;
+  status: StatusAsesmen;
+  diperbarui: string;
+  diisiOleh: string;
+  kelompok1: { alamat: string; tempatLahir: string; pekerjaan: string; golDarah: string };
+  kelompok2: { beratKg: number; tinggiCm: number; tdSistolik: number; tdDiastolik: number; waktuPengukuran: string; sumberData: string };
+  kelompok3: { tahunDiabetes: number; alatCekSendiri: boolean; vegetarian: boolean; keluhan: string; lukaSaatIni: boolean; konsumsiObat: boolean; daftarObat: string };
+  /** Kelompok 4 — kehadiran tiga foto wajib + foto luka bila ada keluhan. */
+  unggahan: { gdp: boolean; gd2j: boolean; gds: boolean; fotoLuka: boolean };
+  /** Penanda asesmen yang membutuhkan tinjauan tenaga berwenang. */
+  perluTinjauanTenaga: boolean;
+  catatanTinjauan?: string;
+}
+
+export const ASESMEN_AWAL_DEMO: AsesmenDemo[] = [
+  {
+    pesertaId: "PST-BDG-0001",
+    status: "Terverifikasi",
+    diperbarui: "2026-10-06 10.30",
+    diisiOleh: "Admin Layanan (input atas peserta)",
+    kelompok1: { alamat: "Jl. Simulasi No. 12, Cileunyi, Bandung", tempatLahir: "Bandung", pekerjaan: "Wiraswasta", golDarah: "O" },
+    kelompok2: { beratKg: 68, tinggiCm: 158, tdSistolik: 138, tdDiastolik: 86, waktuPengukuran: "2026-10-06 07.40", sumberData: "Diisi sendiri oleh peserta" },
+    kelompok3: { tahunDiabetes: 2019, alatCekSendiri: true, vegetarian: false, keluhan: "Sering lelah di sore hari", lukaSaatIni: false, konsumsiObat: true, daftarObat: "Metformin (sesuai tutur peserta, belum diverifikasi)" },
+    unggahan: { gdp: true, gd2j: true, gds: true, fotoLuka: false },
+    perluTinjauanTenaga: false,
+  },
+  {
+    pesertaId: "PST-BDG-0002",
+    status: "Menunggu Verifikasi",
+    diperbarui: "2026-10-27 15.20",
+    diisiOleh: "Abidah Assolihat (Pendamping)",
+    kelompok1: { alamat: "Jl. Simulasi Raya No. 8, Bandung", tempatLahir: "Cimahi", pekerjaan: "Karyawan swasta", golDarah: "B" },
+    kelompok2: { beratKg: 82, tinggiCm: 170, tdSistolik: 145, tdDiastolik: 90, waktuPengukuran: "2026-10-27 06.30", sumberData: "Diukur tenaga RSDI" },
+    kelompok3: { tahunDiabetes: 2015, alatCekSendiri: true, vegetarian: false, keluhan: "Kesemutan kaki", lukaSaatIni: false, konsumsiObat: true, daftarObat: "Tidak tahu nama obat" },
+    unggahan: { gdp: true, gd2j: true, gds: true, fotoLuka: false },
+    perluTinjauanTenaga: true,
+    catatanTinjauan: "Tekanan darah perlu ditinjau Advisor sebelum sesi coaching pertama.",
+  },
+  {
+    pesertaId: "PST-BDG-0003",
+    status: "Perlu Dilengkapi",
+    diperbarui: "2026-10-29 14.05",
+    diisiOleh: "Victoria Mery (Pendamping)",
+    kelompok1: { alamat: "Jl. Contoh Indah No. 21, Bandung", tempatLahir: "Garut", pekerjaan: "Ibu rumah tangga", golDarah: "Tidak diketahui" },
+    kelompok2: { beratKg: 61, tinggiCm: 155, tdSistolik: 0, tdDiastolik: 0, waktuPengukuran: "", sumberData: "Diisi sendiri oleh peserta" },
+    kelompok3: { tahunDiabetes: 2021, alatCekSendiri: false, vegetarian: true, keluhan: "Luka lama sembuh di kaki", lukaSaatIni: true, konsumsiObat: true, daftarObat: "Tidak tahu nama obat" },
+    unggahan: { gdp: false, gd2j: false, gds: true, fotoLuka: true },
+    perluTinjauanTenaga: true,
+    catatanTinjauan: "Keluhan luka perlu ditinjau tenaga berwenang; foto GDP & GD 2 Jam PP belum diunggah.",
+  },
+  {
+    pesertaId: "PST-JKT-0006",
+    status: "Draft",
+    diperbarui: "2026-10-30 09.10",
+    diisiOleh: "Admin Layanan",
+    kelompok1: { alamat: "Jl. Simulasi Utara No. 5, Jakarta Utara", tempatLahir: "Jakarta", pekerjaan: "Pensiunan", golDarah: "A" },
+    kelompok2: { beratKg: 0, tinggiCm: 0, tdSistolik: 0, tdDiastolik: 0, waktuPengukuran: "", sumberData: "Diisi sendiri oleh peserta" },
+    kelompok3: { tahunDiabetes: 0, alatCekSendiri: false, vegetarian: false, keluhan: "", lukaSaatIni: false, konsumsiObat: false, daftarObat: "" },
+    unggahan: { gdp: false, gd2j: false, gds: false, fotoLuka: false },
+    perluTinjauanTenaga: false,
+  },
+];
+
+/** Riwayat perubahan data peserta/asesmen (simulasi; akan menjadi audit log di backend). */
+export interface RiwayatPerubahanDemo {
+  id: string;
+  pesertaId: string;
+  waktu: string;
+  pengguna: string;
+  aksi: string;
+  detail: string;
+}
+
+export const RIWAYAT_PERUBAHAN_DEMO: RiwayatPerubahanDemo[] = [
+  { id: "RP-001", pesertaId: "PST-BDG-0001", waktu: "2026-10-06 10.30", pengguna: "Eko Yudho Tamtomo", aksi: "Asesmen terverifikasi", detail: "Seluruh kelompok data lengkap; foto gula darah sesuai dokumen." },
+  { id: "RP-002", pesertaId: "PST-BDG-0001", waktu: "2026-10-05 09.20", pengguna: "Admin Layanan", aksi: "Pendaftaran peserta baru", detail: "Nomor peserta PST-BDG-0001 dibuat; pemeriksaan duplikasi WA lolos." },
+  { id: "RP-003", pesertaId: "PST-BDG-0003", waktu: "2026-10-29 14.05", pengguna: "Victoria Mery", aksi: "Meminta kelengkapan data", detail: "Foto GDP dan tekanan darah belum terisi; peserta diminta melengkapi." },
+  { id: "RP-004", pesertaId: "PST-BDG-0003", waktu: "2026-10-29 13.40", pengguna: "Ratna Dewi (via Admin)", aksi: "Unggah dokumen", detail: "Foto GD Sewaktu diunggah; menunggu verifikasi tenaga." },
+  { id: "RP-005", pesertaId: "PST-JKT-0006", waktu: "2026-10-30 09.10", pengguna: "Admin Layanan", aksi: "Draft asesmen disimpan", detail: "Kelompok 1 (identitas & kontak) terisi; sisanya menyusul." },
+  { id: "RP-006", pesertaId: "PST-BDG-0002", waktu: "2026-10-27 15.20", pengguna: "Abidah Assolihat", aksi: "Asesmen dikirim untuk verifikasi", detail: "Seluruh kelompok terisi; menunggu verifikasi tenaga berwenang." },
+];

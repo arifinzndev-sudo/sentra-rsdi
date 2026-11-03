@@ -42,6 +42,13 @@ const STATUS_TONE: Record<string, ToneStatus> = {
   "Perlu konfirmasi": "warning",
   "Operasional (perlu konfirmasi)": "success",
   Cuti: "muted",
+  // Asesmen & dokumen (Tahap 2)
+  Draft: "muted",
+  "Perlu Dilengkapi": "warning",
+  Terverifikasi: "success",
+  "Belum Mulai": "muted",
+  "Perlu Tinjauan": "warning",
+  Ditolak: "danger",
 };
 
 export function StatusBadge({

@@ -53,6 +53,7 @@ import { Route as ProgramTemplateRouteImport } from './routes/program/template'
 import { Route as TenagaDataRouteImport } from './routes/tenaga/data'
 import { Route as TenagaKetersediaanRouteImport } from './routes/tenaga/ketersediaan'
 import { Route as TenagaPenugasanRouteImport } from './routes/tenaga/penugasan'
+import { Route as PesertaAsesmenFormulirRouteImport } from './routes/peserta/asesmen.formulir'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -277,6 +278,11 @@ const TenagaPenugasanRoute = TenagaPenugasanRouteImport.update({
   path: '/tenaga/penugasan',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PesertaAsesmenFormulirRoute = PesertaAsesmenFormulirRouteImport.update({
+  id: '/formulir',
+  path: '/formulir',
+  getParentRoute: () => PesertaAsesmenRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -311,7 +317,7 @@ export interface FileRoutesByFullPath {
   '/pesanan/pembayaran': typeof PesananPembayaranRoute
   '/pesanan/refund': typeof PesananRefundRoute
   '/pesanan/tagihan': typeof PesananTagihanRoute
-  '/peserta/asesmen': typeof PesertaAsesmenRoute
+  '/peserta/asesmen': typeof PesertaAsesmenRouteWithChildren
   '/peserta/daftar': typeof PesertaDaftarRoute
   '/peserta/detail': typeof PesertaDetailRoute
   '/peserta/dokumen': typeof PesertaDokumenRoute
@@ -323,6 +329,7 @@ export interface FileRoutesByFullPath {
   '/tenaga/data': typeof TenagaDataRoute
   '/tenaga/ketersediaan': typeof TenagaKetersediaanRoute
   '/tenaga/penugasan': typeof TenagaPenugasanRoute
+  '/peserta/asesmen/formulir': typeof PesertaAsesmenFormulirRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -357,7 +364,7 @@ export interface FileRoutesByTo {
   '/pesanan/pembayaran': typeof PesananPembayaranRoute
   '/pesanan/refund': typeof PesananRefundRoute
   '/pesanan/tagihan': typeof PesananTagihanRoute
-  '/peserta/asesmen': typeof PesertaAsesmenRoute
+  '/peserta/asesmen': typeof PesertaAsesmenRouteWithChildren
   '/peserta/daftar': typeof PesertaDaftarRoute
   '/peserta/detail': typeof PesertaDetailRoute
   '/peserta/dokumen': typeof PesertaDokumenRoute
@@ -369,6 +376,7 @@ export interface FileRoutesByTo {
   '/tenaga/data': typeof TenagaDataRoute
   '/tenaga/ketersediaan': typeof TenagaKetersediaanRoute
   '/tenaga/penugasan': typeof TenagaPenugasanRoute
+  '/peserta/asesmen/formulir': typeof PesertaAsesmenFormulirRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -404,7 +412,7 @@ export interface FileRoutesById {
   '/pesanan/pembayaran': typeof PesananPembayaranRoute
   '/pesanan/refund': typeof PesananRefundRoute
   '/pesanan/tagihan': typeof PesananTagihanRoute
-  '/peserta/asesmen': typeof PesertaAsesmenRoute
+  '/peserta/asesmen': typeof PesertaAsesmenRouteWithChildren
   '/peserta/daftar': typeof PesertaDaftarRoute
   '/peserta/detail': typeof PesertaDetailRoute
   '/peserta/dokumen': typeof PesertaDokumenRoute
@@ -416,6 +424,7 @@ export interface FileRoutesById {
   '/tenaga/data': typeof TenagaDataRoute
   '/tenaga/ketersediaan': typeof TenagaKetersediaanRoute
   '/tenaga/penugasan': typeof TenagaPenugasanRoute
+  '/peserta/asesmen/formulir': typeof PesertaAsesmenFormulirRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -464,6 +473,7 @@ export interface FileRouteTypes {
     | '/tenaga/data'
     | '/tenaga/ketersediaan'
     | '/tenaga/penugasan'
+    | '/peserta/asesmen/formulir'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -510,6 +520,7 @@ export interface FileRouteTypes {
     | '/tenaga/data'
     | '/tenaga/ketersediaan'
     | '/tenaga/penugasan'
+    | '/peserta/asesmen/formulir'
   id:
     | '__root__'
     | '/'
@@ -556,6 +567,7 @@ export interface FileRouteTypes {
     | '/tenaga/data'
     | '/tenaga/ketersediaan'
     | '/tenaga/penugasan'
+    | '/peserta/asesmen/formulir'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -591,7 +603,7 @@ export interface RootRouteChildren {
   PesananPembayaranRoute: typeof PesananPembayaranRoute
   PesananRefundRoute: typeof PesananRefundRoute
   PesananTagihanRoute: typeof PesananTagihanRoute
-  PesertaAsesmenRoute: typeof PesertaAsesmenRoute
+  PesertaAsesmenRoute: typeof PesertaAsesmenRouteWithChildren
   PesertaDaftarRoute: typeof PesertaDaftarRoute
   PesertaDetailRoute: typeof PesertaDetailRoute
   PesertaDokumenRoute: typeof PesertaDokumenRoute
@@ -915,8 +927,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TenagaPenugasanRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/peserta/asesmen/formulir': {
+      id: '/peserta/asesmen/formulir'
+      path: '/formulir'
+      fullPath: '/peserta/asesmen/formulir'
+      preLoaderRoute: typeof PesertaAsesmenFormulirRouteImport
+      parentRoute: typeof PesertaAsesmenRoute
+    }
   }
 }
+
+interface PesertaAsesmenRouteChildren {
+  PesertaAsesmenFormulirRoute: typeof PesertaAsesmenFormulirRoute
+}
+
+const PesertaAsesmenRouteChildren: PesertaAsesmenRouteChildren = {
+  PesertaAsesmenFormulirRoute: PesertaAsesmenFormulirRoute,
+}
+
+const PesertaAsesmenRouteWithChildren = PesertaAsesmenRoute._addFileChildren(
+  PesertaAsesmenRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -951,7 +982,7 @@ const rootRouteChildren: RootRouteChildren = {
   PesananPembayaranRoute: PesananPembayaranRoute,
   PesananRefundRoute: PesananRefundRoute,
   PesananTagihanRoute: PesananTagihanRoute,
-  PesertaAsesmenRoute: PesertaAsesmenRoute,
+  PesertaAsesmenRoute: PesertaAsesmenRouteWithChildren,
   PesertaDaftarRoute: PesertaDaftarRoute,
   PesertaDetailRoute: PesertaDetailRoute,
   PesertaDokumenRoute: PesertaDokumenRoute,

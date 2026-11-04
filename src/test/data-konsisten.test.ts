@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import {
   AGENDA_HARI_INI,
+  ASESMEN_BELUM_LENGKAP,
+  PESERTA_DAFTAR_DEMO,
   RINGKASAN_DASHBOARD,
   SESI_MENUNGGU_KONFIRMASI,
   STATUS_PEMBAYARAN,
@@ -27,5 +29,21 @@ describe("Konsistensi data simulasi dashboard", () => {
     const belumLunas = STATUS_PEMBAYARAN.find((s) => s.label === "Belum Lunas");
     expect(belumLunas).toBeDefined();
     expect(RINGKASAN_DASHBOARD.tagihanBelumLunas).toBe(belumLunas!.nilai);
+  });
+
+  // Aturan "angka demo konsisten" untuk modul Peserta & Asesmen Awal (Tahap 2).
+  it("asesmenBelumLengkap sama dengan peserta yang asesmennya belum selesai", () => {
+    const belumLengkap = PESERTA_DAFTAR_DEMO.filter(
+      (p) => p.statusAsesmen !== "Terverifikasi" && p.statusAsesmen !== "Menunggu Verifikasi",
+    ).length;
+    expect(RINGKASAN_DASHBOARD.asesmenBelumLengkap).toBe(belumLengkap);
+    expect(ASESMEN_BELUM_LENGKAP).toBe(belumLengkap);
+  });
+
+  it("nomor peserta unik dan nomor WhatsApp tidak bertumpuk antar peserta", () => {
+    const ids = new Set(PESERTA_DAFTAR_DEMO.map((p) => p.id));
+    const wa = new Set(PESERTA_DAFTAR_DEMO.map((p) => p.wa));
+    expect(ids.size).toBe(PESERTA_DAFTAR_DEMO.length);
+    expect(wa.size).toBe(PESERTA_DAFTAR_DEMO.length);
   });
 });

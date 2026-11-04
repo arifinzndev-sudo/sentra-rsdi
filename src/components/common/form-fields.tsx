@@ -13,12 +13,12 @@ interface TextFieldProps {
   label: string;
   value: string;
   onChange: (value: string) => void;
-  placeholder?: string;
-  hint?: string;
-  error?: string;
-  required?: boolean;
-  type?: string;
-  id?: string;
+  placeholder?: string | undefined;
+  hint?: string | undefined;
+  error?: string | undefined;
+  required?: boolean | undefined;
+  type?: string | undefined;
+  id?: string | undefined;
 }
 
 /** Input teks standar formulir admin dengan petunjuk dan pesan kesalahan. */
@@ -53,11 +53,11 @@ interface SelectFieldProps {
   value: string;
   onChange: (value: string) => void;
   options: { value: string; label: string }[];
-  placeholder?: string;
-  hint?: string;
-  error?: string;
-  required?: boolean;
-  id?: string;
+  placeholder?: string | undefined;
+  hint?: string | undefined;
+  error?: string | undefined;
+  required?: boolean | undefined;
+  id?: string | undefined;
 }
 
 /** Select standar formulir admin. */

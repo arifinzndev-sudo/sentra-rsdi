@@ -20,13 +20,15 @@ export interface MetaUnggahan {
 
 interface FileUploadFieldProps {
   label: string;
-  hint?: string;
-  required?: boolean;
+  hint?: string | undefined;
+  required?: boolean | undefined;
   file: File | null;
   meta?: MetaUnggahan | undefined;
+  /** Pesan kesalahan dari validasi luar (mis. kelengkapan formulir). */
+  error?: string | undefined;
   /** Dipanggil dengan file valid, atau null bila tidak valid/gagal. */
   onChange: (file: File | null, error?: string) => void;
-  className?: string;
+  className?: string | undefined;
 }
 
 /**
@@ -34,10 +36,12 @@ interface FileUploadFieldProps {
  * pratinjau, status, serta tombol ganti/hapus. Selama backend belum terhubung,
  * berkas hanya disimpan sementara di peramban dan ditandai Data Simulasi.
  */
-export function FileUploadField({ label, hint, required, file, meta, onChange, className }: FileUploadFieldProps) {
+export function FileUploadField({ label, hint, required, file, meta, error, onChange, className }: FileUploadFieldProps) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [errorInternal, setErrorInternal] = useState<string | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+
+  const pesanError = errorInternal ?? error;
 
   useEffect(() => {
     if (!file) {
@@ -51,24 +55,24 @@ export function FileUploadField({ label, hint, required, file, meta, onChange, c
 
   function terima(next: File | null) {
     if (!next) {
-      setError(null);
+      setErrorInternal(null);
       onChange(null);
       return;
     }
     const ekstensi = next.name.split(".").pop()?.toLowerCase() ?? "";
     if (!MIME_GAMBAR_DIIZINKAN.includes(next.type) || !EKSTENSI_GAMBAR_DIIZINKAN.includes(ekstensi)) {
       const pesan = "Format tidak didukung. Gunakan JPEG, PNG, atau WebP, lalu coba lagi.";
-      setError(pesan);
+      setErrorInternal(pesan);
       onChange(null, pesan);
       return;
     }
     if (next.size > UKURAN_MAKS_MB * 1024 * 1024) {
       const pesan = `Ukuran file melebihi ${UKURAN_MAKS_MB} MB. Pilih file yang lebih kecil, lalu coba lagi.`;
-      setError(pesan);
+      setErrorInternal(pesan);
       onChange(null, pesan);
       return;
     }
-    setError(null);
+    setErrorInternal(null);
     onChange(next);
   }
 
@@ -84,14 +88,14 @@ export function FileUploadField({ label, hint, required, file, meta, onChange, c
         <div
           className={cn(
             "flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed px-4 py-5 text-center",
-            error ? "border-destructive/60 bg-destructive/5" : "border-border bg-muted/30",
+            pesanError ? "border-destructive/60 bg-destructive/5" : "border-border bg-muted/30",
           )}
         >
           <span className="flex size-9 items-center justify-center rounded-full bg-muted">
             <UploadCloud className="size-4 text-muted-foreground" />
           </span>
           <p className="text-xs text-muted-foreground">
-            {error ?? `JPEG, PNG, atau WebP · maksimum ${UKURAN_MAKS_MB} MB`}
+            {pesanError ?? `JPEG, PNG, atau WebP · maksimum ${UKURAN_MAKS_MB} MB`}
           </p>
           <Button type="button" variant="outline" size="sm" onClick={() => inputRef.current?.click()}>
             <UploadCloud className="size-4" />
@@ -110,7 +114,7 @@ export function FileUploadField({ label, hint, required, file, meta, onChange, c
           <div className="min-w-0 flex-1 space-y-1">
             <p className="truncate text-sm font-medium">{file.name}</p>
             <p className="text-xs text-muted-foreground">
-              {Math.max(1, Math.round(file.size / 1024))} KB · {error ?? "Tersimpan sementara (Data Simulasi)"}
+              {Math.max(1, Math.round(file.size / 1024))} KB · Tersimpan sementara (Data Simulasi)
             </p>
             {meta ? (
               <p className="text-xs text-muted-foreground">
@@ -135,10 +139,10 @@ export function FileUploadField({ label, hint, required, file, meta, onChange, c
         </div>
       )}
 
-      {error ? (
+      {pesanError ? (
         <p className="flex items-start gap-1.5 text-xs text-destructive">
           <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
-          {error}
+          {pesanError}
         </p>
       ) : null}
 

@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import {
   AGENDA_HARI_INI,
+  ASESMEN_BELUM_LENGKAP,
+  PESERTA_DAFTAR_DEMO,
   RINGKASAN_DASHBOARD,
   SESI_MENUNGGU_KONFIRMASI,
   STATUS_PEMBAYARAN,

@@ -15,11 +15,12 @@ const PAGE_CONFIGS: Record<string, PageConfig> = {
   "/peserta/daftar": {
     title: "Daftar Peserta",
     description:
-      "Rekap seluruh Peserta terdaftar beserta status kepesertaan, program yang diikuti, dan Advisor penanggung jawab.",
+      "Rekap seluruh Peserta terdaftar dengan nomor peserta sebagai identitas utama, lengkap dengan status asesmen dan penugasan tenaga.",
     features: [
-      "Pencarian dan filter berdasarkan cabang, program, dan status",
-      "Ekspor daftar Peserta",
-      "Tautan ke Detail & Riwayat Peserta",
+      "Pencarian nama, nomor peserta, dan WhatsApp",
+      "Filter status asesmen, status peserta, dan program",
+      "Tambah peserta dengan pemeriksaan duplikasi WA & identitas",
+      "Tautan ke Detail & Riwayat Peserta dan pengeditan terbatas",
     ],
     demo: "peserta",
   },
@@ -36,31 +37,43 @@ const PAGE_CONFIGS: Record<string, PageConfig> = {
   "/peserta/asesmen": {
     title: "Asesmen Awal Peserta",
     description:
-      "Pengumpulan data awal kesehatan dan gaya hidup. Data asesmen dicatat sebagai data belum terverifikasi sampai ditinjau tenaga berwenang.",
+      "Status asesmen awal setiap Peserta: Draft, Menunggu Verifikasi, Perlu Dilengkapi, dan Terverifikasi — tanpa diagnosis otomatis.",
     features: [
-      "Formulir asesmen dengan riwayat versi",
-      "Unggah dokumen pendukung (akses privat)",
-      "Peninjauan oleh Penanggung Jawab Klinis",
+      "Rekap status asesmen seluruh Peserta",
+      "Formulir asesmen bertahap dengan draft (peramban saat ini)",
+      "Minta kelengkapan data kepada Peserta",
+      "Peninjauan oleh tenaga berwenang sebelum Terverifikasi",
+    ],
+  },
+  "/peserta/asesmen/formulir": {
+    title: "Formulir Asesmen Awal",
+    description:
+      "Formulir bertahap: identitas & kontak, data fisik, riwayat diabetes, unggahan gula darah, dan ringkasan sebelum dikirim.",
+    features: [
+      "Validasi field wajib per kelompok",
+      "Unggahan JPEG/PNG/WebP maks. 10 MB dengan pratinjau & penggantian",
+      "Pertanyaan bersyarat: foto luka dan daftar obat",
+      "Simpan draft dan ringkasan sebelum dikirim",
     ],
   },
   "/peserta/detail": {
     title: "Detail & Riwayat Peserta",
     description:
-      "Profil lengkap Peserta: riwayat asesmen, Program Peserta, sesi, layanan penunjang, transaksi, dan catatan tindak lanjut.",
+      "Profil lengkap Peserta dalam 8 tab: ringkasan, asesmen awal, dokumen, program, jadwal, layanan & pesanan, monitoring, dan riwayat perubahan.",
     features: [
-      "Lini masa aktivitas Peserta",
-      "Riwayat program, sesi, dan layanan",
-      "Kontrol akses sesuai kewenangan peran",
+      "8 tab data Peserta dengan akses sesuai kewenangan",
+      "Status dokumen: Terverifikasi, Menunggu Verifikasi, Ditolak",
+      "Riwayat perubahan setelah verifikasi tercatat",
     ],
   },
   "/peserta/dokumen": {
     title: "Dokumen Peserta",
     description:
-      "Penyimpanan dokumen pendukung secara privat: identitas, hasil laboratorium, surat persetujuan, dan berkas klinis lainnya.",
+      "Registri metadata dokumen Peserta: jenis, waktu unggah, pengunggah, status verifikasi, dan pembatasan akses per peran.",
     features: [
-      "Unggah dengan validasi jenis dan ukuran file di sisi server",
+      "Unggah dengan validasi jenis dan ukuran file",
       "Hak akses dokumen dibatasi per peran",
-      "Catatan siapa yang mengunggah dan mengunduh",
+      "Catatan siapa yang mengunggah dan status verifikasi",
     ],
   },
   "/program/aktif": {

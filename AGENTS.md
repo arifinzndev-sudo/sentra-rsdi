@@ -19,3 +19,4 @@
 - Status memakai `StatusBadge`; pemetaan status→warna terpusat di `src/components/status-badge.tsx`.
 - Komponen reusable ada di `src/components/common/`: DataTable (cari/filter/paginasi), EmptyState, ErrorState, LoadingState/TableSkeleton, ConfirmDialog, Modal, TextField/SelectField. Gunakan komponen ini, jangan membuat tabel/formulir ad hoc per modul.
 - Selama backend belum terhubung, tampilkan penanda "Data Simulasi" (topbar & dashboard); kartu/tombol harus punya aksi nyata; angka demo harus konsisten dengan `src/data/demo.ts` (dites di `src/test/data-konsisten.test.ts`).
+- Modul Peserta & Asesmen (Tahap 2): validasi formulir & duplikasi terpusat di `src/lib/asesmen.ts`; unggahan gambar memakai `FileUploadField` (`src/components/common/file-upload.tsx`, JPEG/PNG/WebP maks. 10 MB) dan hanya dipegang sementara di peramban sampai backend terhubung; tanpa diagnosis, ambang gula darah, atau triase otomatis.

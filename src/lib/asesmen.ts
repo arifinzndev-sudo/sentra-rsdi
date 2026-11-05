@@ -15,7 +15,7 @@ import type { PesertaDaftarDemo } from "@/data/demo";
 export const GOL_DARAH_OPTIONS = ["A", "B", "AB", "O", "Tidak diketahui"];
 
 /** Sumber data pengukuran — isian peserta sendiri tidak otomatis dianggap terverifikasi. */
-&
+export const SUMBER_DATA_OPTIONS = ["Diisi sendiri oleh peserta", "Diukur tenaga RSDI", "Dokumen lain"];
 export const SUMBER_DATA_DEFAULT = "Diisi sendiri oleh peserta";
 
 export const TEKS_TIDAK_TAHU_OBAT = "Tidak tahu nama obat";

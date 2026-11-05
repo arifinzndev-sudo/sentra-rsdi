@@ -46,8 +46,8 @@ describe("Pencegahan duplikasi pendaftaran", () => {
       PESERTA_DAFTAR_DEMO,
     );
     expect(hasil).toHaveLength(1);
-    expect(hasil[0].peserta.id).toBe("PST-BDG-0001");
-    expect(hasil[0].alasan).toBe("Nomor WhatsApp sama");
+    expect(hasil[0]!.peserta.id).toBe("PST-BDG-0001");
+    expect(hasil[0]!.alasan).toBe("Nomor WhatsApp sama");
   });
 
   it("mendeteksi duplikat lewat nama KTP + tanggal lahir yang sama", () => {
@@ -56,7 +56,7 @@ describe("Pencegahan duplikasi pendaftaran", () => {
       PESERTA_DAFTAR_DEMO,
     );
     expect(hasil).toHaveLength(1);
-    expect(hasil[0].alasan).toBe("Nama KTP + tanggal lahir sama");
+    expect(hasil[0]!.alasan).toBe("Nama KTP + tanggal lahir sama");
   });
 
   it("tidak menganggap nama saja sebagai identitas duplikat", () => {
@@ -77,7 +77,7 @@ describe("Validasi kelompok formulir asesmen", () => {
   it("kelompok 2 menolak tekanan darah sistolik yang tidak lebih besar dari diastolik", () => {
     const values = { ...nilaiLengkap(), tdSistolik: "80", tdDiastolik: "120" };
     const errors = validasiKelompok(2, values, UNGGAHAN_PENUH);
-    expect(errors.tekananDarah).toBeDefined();
+    expect(errors['tekananDarah']).toBeDefined();
   });
 
   it("kelengkapan penuh menghasilkan daftar kosong sehingga formulir bisa dikirim", () => {

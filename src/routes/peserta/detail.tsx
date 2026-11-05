@@ -25,7 +25,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export const Route = createFileRoute("/peserta/detail")({
   validateSearch: (search: Record<string, unknown>) => ({
-    id: typeof search.id === "string" ? search.id : undefined,
+    id: typeof search['id'] === "string" ? search['id'] : undefined,
   }),
   head: () => ({
     meta: [
@@ -49,7 +49,7 @@ export const Route = createFileRoute("/peserta/detail")({
 });
 
 function DetailPesertaPage() {
-  const idDariUrl = Route.useSearch({ select: (s) => s.id });
+  const idDariUrl = Route.useSearch({ select: (s) => s['id'] });
   const [idDipilih, setIdDipilih] = useState(idDariUrl ?? PESERTA_DAFTAR_DEMO[0].id);
   const peserta = PESERTA_DAFTAR_DEMO.find((p) => p.id === idDipilih) ?? PESERTA_DAFTAR_DEMO[0];
   const asesmen = ASESMEN_AWAL_DEMO.find((a) => a.pesertaId === peserta.id);

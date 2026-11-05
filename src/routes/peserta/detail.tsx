@@ -71,7 +71,7 @@ function DetailPesertaPage() {
         actions={
           <div className="flex flex-wrap gap-2">
             <Button asChild size="sm" variant="outline">
-              <Link to="/peserta/asesmen/formulir" search={{ peserta: peserta.id }}>
+              <Link to="/peserta/asesmen_/formulir" search={{ peserta: peserta.id }}>
                 Isi/Lengkapi Asesmen
               </Link>
             </Button>
@@ -160,7 +160,7 @@ function DetailPesertaPage() {
                 <Baris label="Program Aktif" nilai={peserta.programAktif} />
                 <Baris label="Pembayaran" nilai={demo?.pembayaran ?? "—"} />
                 <Button asChild size="sm" variant="outline" className="mt-2 w-full">
-                  <Link to="/peserta/asesmen/formulir" search={{ peserta: peserta.id }}>
+                  <Link to="/peserta/asesmen_/formulir" search={{ peserta: peserta.id }}>
                     Buka Formulir Asesmen
                   </Link>
                 </Button>
@@ -248,7 +248,7 @@ function DetailPesertaPage() {
               icon={FileText}
               action={
                 <Button asChild size="sm">
-                  <Link to="/peserta/asesmen/formulir" search={{ peserta: peserta.id }}>
+                  <Link to="/peserta/asesmen_/formulir" search={{ peserta: peserta.id }}>
                     Isi Asesmen
                   </Link>
                 </Button>

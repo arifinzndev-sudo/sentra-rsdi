@@ -50,8 +50,8 @@ export const Route = createFileRoute("/peserta/detail")({
 
 function DetailPesertaPage() {
   const idDariUrl = Route.useSearch({ select: (s) => s['id'] });
-  const [idDipilih, setIdDipilih] = useState(idDariUrl ?? PESERTA_DAFTAR_DEMO[0].id);
-  const peserta = PESERTA_DAFTAR_DEMO.find((p) => p.id === idDipilih) ?? PESERTA_DAFTAR_DEMO[0];
+  const [idDipilih, setIdDipilih] = useState(idDariUrl ?? PESERTA_DAFTAR_DEMO[0]!.id);
+  const peserta = PESERTA_DAFTAR_DEMO.find((p) => p.id === idDipilih) ?? PESERTA_DAFTAR_DEMO[0]!;
   const asesmen = ASESMEN_AWAL_DEMO.find((a) => a.pesertaId === peserta.id);
   const demo = PESERTA_DEMO.find((p) => p.id === peserta.id);
   const dokumen = DOKUMEN_PESERTA_DEMO.filter((d) => d.pesertaId === peserta.id);

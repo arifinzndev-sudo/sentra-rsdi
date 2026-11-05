@@ -194,6 +194,7 @@ function KartuStatus({ label, nilai, tone }: { label: string; nilai: number; ton
         <p className="mt-1.5 text-sm font-medium leading-tight">{label}</p>
         <Link
           to="/peserta/asesmen/formulir"
+          search={{}}
           className="mt-1 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-primary"
         >
           Buka formulir asesmen

@@ -28,7 +28,7 @@ import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-export const Route = createFileRoute("/peserta/asesmen/formulir")({
+export const Route = createFileRoute("/peserta/asesmen_/formulir")({
   validateSearch: (search: Record<string, unknown>) => ({
     peserta: typeof search['peserta'] === "string" ? search['peserta'] : undefined,
   }),

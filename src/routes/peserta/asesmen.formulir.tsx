@@ -185,14 +185,15 @@ function FormulirAsesmenPage() {
 
   function lanjut() {
     if (step >= 5) return;
-    const errs = step <= 3 ? validasiKelompok(step as 1 | 2 | 3, values, unggahan) : {};
+    const errs: Record<string, string> = step <= 3 ? validasiKelompok(step as 1 | 2 | 3, values, unggahan) : {};
     if (step === 1) {
       const duplikat = cariDuplikatPendaftaran(
         { namaKtp: values.namaKtp, wa: values.wa, tglLahir: values.tglLahir || undefined },
         PESERTA_DAFTAR_DEMO.filter((p) => p.id !== pesertaId),
       );
-      if (duplikat.length > 0) {
-        errs['wa'] = `Nomor WhatsApp sudah terdaftar untuk ${duplikat[0].peserta.id} (${duplikat[0].alasan}).`;
+      const pertama = duplikat[0];
+      if (pertama) {
+        errs['wa'] = `Nomor WhatsApp sudah terdaftar untuk ${pertama.peserta.id} (${pertama.alasan}).`;
       }
     }
     if (step === 3 && tampilkanFotoLuka(values) && errs['fotoLuka'] === undefined && !unggahan.fotoLuka) {

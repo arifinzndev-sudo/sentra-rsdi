@@ -45,7 +45,7 @@ const PAGE_CONFIGS: Record<string, PageConfig> = {
       "Peninjauan oleh tenaga berwenang sebelum Terverifikasi",
     ],
   },
-  "/peserta/asesmen_/formulir": {
+  "/peserta/asesmen/formulir": {
     title: "Formulir Asesmen Awal",
     description:
       "Formulir bertahap: identitas & kontak, data fisik, riwayat diabetes, unggahan gula darah, dan ringkasan sebelum dikirim.",

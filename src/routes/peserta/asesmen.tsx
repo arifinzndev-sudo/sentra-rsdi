@@ -103,7 +103,7 @@ function AsesmenAwalPage() {
       render: (r) => (
         <div className="flex items-center gap-1">
           <Button asChild variant="ghost" size="sm" className="h-7 px-2 text-xs text-primary hover:text-primary">
-            <Link to="/peserta/asesmen_/formulir" search={{ peserta: r.pesertaId }}>
+            <Link to="/peserta/asesmen/formulir" search={{ peserta: r.pesertaId }}>
               {r.status === "Terverifikasi" ? "Lihat Formulir" : r.status === "Belum Mulai" ? "Isi Asesmen" : "Lengkapi"}
             </Link>
           </Button>
@@ -193,7 +193,7 @@ function KartuStatus({ label, nilai, tone }: { label: string; nilai: number; ton
         <p className={`font-display text-2xl font-bold leading-none ${warna}`}>{nilai}</p>
         <p className="mt-1.5 text-sm font-medium leading-tight">{label}</p>
         <Link
-          to="/peserta/asesmen_/formulir"
+          to="/peserta/asesmen/formulir"
           className="mt-1 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-primary"
         >
           Buka formulir asesmen

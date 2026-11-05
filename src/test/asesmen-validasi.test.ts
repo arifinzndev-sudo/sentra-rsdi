@@ -110,9 +110,9 @@ describe("Pertanyaan bersyarat kelompok 3", () => {
     expect(tampilkanDaftarObat({ ...asesmenFormValuesKosong(), konsumsiObat: "Tidak" })).toBe(false);
 
     const tanpaNama = { ...nilaiLengkap(), konsumsiObat: "Ya", daftarObat: "" };
-    expect(validasiKelompok(3, tanpaNama, UNGGAHAN_PENUH).daftarObat).toBeDefined();
+    expect(validasiKelompok(3, tanpaNama, UNGGAHAN_PENUH)['daftarObat']).toBeDefined();
 
     const tidakTahu = { ...tanpaNama, daftarObat: TEKS_TIDAK_TAHU_OBAT };
-    expect(validasiKelompok(3, tidakTahu, UNGGAHAN_PENUH).daftarObat).toBeUndefined();
+    expect(validasiKelompok(3, tidakTahu, UNGGAHAN_PENUH)['daftarObat']).toBeUndefined();
   });
 });

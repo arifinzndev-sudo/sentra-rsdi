@@ -30,7 +30,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const Route = createFileRoute("/peserta/asesmen/formulir")({
   validateSearch: (search: Record<string, unknown>) => ({
-    peserta: typeof search.peserta === "string" ? search.peserta : undefined,
+    peserta: typeof search['peserta'] === "string" ? search['peserta'] : undefined,
   }),
   head: () => ({
     meta: [
@@ -78,7 +78,7 @@ function waktuKini(): string {
 }
 
 function FormulirAsesmenPage() {
-  const pesertaDariUrl = Route.useSearch({ select: (s) => s.peserta });
+  const pesertaDariUrl = Route.useSearch({ select: (s) => s['peserta'] });
   const [pesertaId, setPesertaId] = useState(pesertaDariUrl ?? "");
   const [values, setValues] = useState<AsesmenFormValues>(asesmenFormValuesKosong);
   const [files, setFiles] = useState<Record<KunciFile, File | null>>({ fotoLuka: null, gdp: null, gd2j: null, gds: null });
@@ -192,16 +192,16 @@ function FormulirAsesmenPage() {
         PESERTA_DAFTAR_DEMO.filter((p) => p.id !== pesertaId),
       );
       if (duplikat.length > 0) {
-        errs.wa = `Nomor WhatsApp sudah terdaftar untuk ${duplikat[0].peserta.id} (${duplikat[0].alasan}).`;
+        errs['wa'] = `Nomor WhatsApp sudah terdaftar untuk ${duplikat[0].peserta.id} (${duplikat[0].alasan}).`;
       }
     }
-    if (step === 3 && tampilkanFotoLuka(values) && errs.fotoLuka === undefined && !unggahan.fotoLuka) {
-      errs.fotoLuka = "Foto luka terbaru wajib diunggah karena keluhan luka dijawab Ya.";
+    if (step === 3 && tampilkanFotoLuka(values) && errs['fotoLuka'] === undefined && !unggahan.fotoLuka) {
+      errs['fotoLuka'] = "Foto luka terbaru wajib diunggah karena keluhan luka dijawab Ya.";
     }
     if (step === 4) {
-      if (!unggahan.gdp) errs.gdp = "Foto GDP wajib diunggah sesuai formulir asesmen yang disepakati.";
-      if (!unggahan.gd2j) errs.gd2j = "Foto gula darah 2 jam setelah makan wajib diunggah.";
-      if (!unggahan.gds) errs.gds = "Foto gula darah sewaktu wajib diunggah.";
+      if (!unggahan.gdp) errs['gdp'] = "Foto GDP wajib diunggah sesuai formulir asesmen yang disepakati.";
+      if (!unggahan.gd2j) errs['gd2j'] = "Foto gula darah 2 jam setelah makan wajib diunggah.";
+      if (!unggahan.gds) errs['gds'] = "Foto gula darah sewaktu wajib diunggah.";
     }
     setErrors(errs);
     if (Object.keys(errs).length === 0) setStep(step + 1);
@@ -360,17 +360,17 @@ function KelompokIdentitas({ values, errors, ubah }: { values: AsesmenFormValues
         <p className="text-xs text-muted-foreground">Nomor peserta menjadi identitas utama; nama KTP dilengkapi nomor WhatsApp aktif.</p>
       </CardHeader>
       <CardContent className="grid gap-3 sm:grid-cols-2">
-        <TextField label="Nama Lengkap Sesuai KTP" value={values.namaKtp} onChange={(v) => ubah("namaKtp", v)} required error={errors.namaKtp} />
+        <TextField label="Nama Lengkap Sesuai KTP" value={values.namaKtp} onChange={(v) => ubah("namaKtp", v)} required error={errors['namaKtp']} />
         <TextField
           label="Nomor WhatsApp Aktif"
           value={values.wa}
           onChange={(v) => ubah("wa", v)}
           required
           hint="Format 08… atau +62…"
-          error={errors.wa}
+          error={errors['wa']}
         />
-        <SelectField label="Jenis Kelamin" value={values.jenisKelamin} onChange={(v) => ubah("jenisKelamin", v)} options={JENIS_KELAMIN_OPTIONS} placeholder="Pilih…" required error={errors.jenisKelamin} />
-        <TextField label="Alamat Domisili" value={values.alamat} onChange={(v) => ubah("alamat", v)} required error={errors.alamat} />
+        <SelectField label="Jenis Kelamin" value={values.jenisKelamin} onChange={(v) => ubah("jenisKelamin", v)} options={JENIS_KELAMIN_OPTIONS} placeholder="Pilih…" required error={errors['jenisKelamin']} />
+        <TextField label="Alamat Domisili" value={values.alamat} onChange={(v) => ubah("alamat", v)} required error={errors['alamat']} />
         <TextField label="Tempat Lahir" value={values.tempatLahir} onChange={(v) => ubah("tempatLahir", v)} />
         <TextField label="Tanggal Lahir" type="date" value={values.tglLahir} onChange={(v) => ubah("tglLahir", v)} />
         <TextField label="Pekerjaan" value={values.pekerjaan} onChange={(v) => ubah("pekerjaan", v)} />
@@ -395,10 +395,10 @@ function KelompokFisik({ values, errors, ubah }: { values: AsesmenFormValues; er
       </CardHeader>
       <CardContent className="space-y-3">
         <div className="grid gap-3 sm:grid-cols-2">
-          <TextField label="Berat Badan (kg)" type="number" value={values.beratKg} onChange={(v) => ubah("beratKg", v)} hint="Angka, satuan kg" error={errors.beratKg} />
-          <TextField label="Tinggi Badan (cm)" type="number" value={values.tinggiCm} onChange={(v) => ubah("tinggiCm", v)} hint="Angka, satuan cm" error={errors.tinggiCm} />
-          <TextField label="Tekanan Darah — Sistolik (mmHg)" type="number" value={values.tdSistolik} onChange={(v) => ubah("tdSistolik", v)} error={errors.tekananDarah} />
-          <TextField label="Tekanan Darah — Diastolik (mmHg)" type="number" value={values.tdDiastolik} onChange={(v) => ubah("tdDiastolik", v)} error={errors.tekananDarah} />
+          <TextField label="Berat Badan (kg)" type="number" value={values.beratKg} onChange={(v) => ubah("beratKg", v)} hint="Angka, satuan kg" error={errors['beratKg']} />
+          <TextField label="Tinggi Badan (cm)" type="number" value={values.tinggiCm} onChange={(v) => ubah("tinggiCm", v)} hint="Angka, satuan cm" error={errors['tinggiCm']} />
+          <TextField label="Tekanan Darah — Sistolik (mmHg)" type="number" value={values.tdSistolik} onChange={(v) => ubah("tdSistolik", v)} error={errors['tekananDarah']} />
+          <TextField label="Tekanan Darah — Diastolik (mmHg)" type="number" value={values.tdDiastolik} onChange={(v) => ubah("tdDiastolik", v)} error={errors['tekananDarah']} />
           <TextField label="Waktu Pengukuran" type="datetime-local" value={values.waktuPengukuran} onChange={(v) => ubah("waktuPengukuran", v)} hint="Bila tersedia" />
           <SelectField
             label="Sumber Data"
@@ -457,7 +457,7 @@ function KelompokRiwayat({
             file={fileFotoLuka}
             meta={metaFotoLuka ?? undefined}
             onChange={onFileFotoLuka}
-            error={errors.fotoLuka}
+            error={errors['fotoLuka']}
           />
         ) : null}
 
@@ -469,7 +469,7 @@ function KelompokRiwayat({
               onChange={(v) => ubah("daftarObat", v)}
               placeholder="Tuliskan bila diketahui"
               hint="Peserta tidak wajib mengetahui nama obat."
-              error={errors.daftarObat}
+              error={errors['daftarObat']}
             />
             <Button type="button" variant="outline" size="sm" onClick={() => ubah("daftarObat", TEKS_TIDAK_TAHU_OBAT)}>
               Isi "{TEKS_TIDAK_TAHU_OBAT}"
@@ -516,7 +516,7 @@ function KelompokDokumen({
           file={files.gdp}
           meta={metas.gdp ?? undefined}
           onChange={(file) => onFile("gdp", file)}
-          error={errors.gdp}
+          error={errors['gdp']}
         />
         <FileUploadField
           label="21. Foto Gula Darah 2 Jam Setelah Makan"
@@ -525,7 +525,7 @@ function KelompokDokumen({
           file={files.gd2j}
           meta={metas.gd2j ?? undefined}
           onChange={(file) => onFile("gd2j", file)}
-          error={errors.gd2j}
+          error={errors['gd2j']}
         />
         <FileUploadField
           label="22. Foto Gula Darah Sewaktu"
@@ -534,7 +534,7 @@ function KelompokDokumen({
           file={files.gds}
           meta={metas.gds ?? undefined}
           onChange={(file) => onFile("gds", file)}
-          error={errors.gds}
+          error={errors['gds']}
         />
         <div className="flex items-start gap-2.5 rounded-lg border border-warning/30 bg-warning/5 px-3 py-2.5 text-sm">
           <ShieldAlert className="mt-0.5 size-4 shrink-0 text-warning" />

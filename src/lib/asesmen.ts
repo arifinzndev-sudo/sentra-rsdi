@@ -15,7 +15,8 @@ import type { PesertaDaftarDemo } from "@/data/demo";
 export const GOL_DARAH_OPTIONS = ["A", "B", "AB", "O", "Tidak diketahui"];
 
 /** Sumber data pengukuran — isian peserta sendiri tidak otomatis dianggap terverifikasi. */
-export const SUMBER_DATA_OPTIONS = ["Diisi sendiri oleh peserta", "Diukur tenaga RSDI", "Dokumen lain"];
+&
+export const SUMBER_DATA_DEFAULT = "Diisi sendiri oleh peserta";
 
 export const TEKS_TIDAK_TAHU_OBAT = "Tidak tahu nama obat";
 
@@ -40,7 +41,7 @@ export interface InputDuplikat {
   namaKtp: string;
   wa: string;
   /** Opsional; dipakai bersama nama KTP untuk pemeriksaan identitas. */
-  tglLahir?: string;
+  tglLahir?: string | undefined;
 }
 
 export interface HasilDuplikat {
@@ -121,7 +122,7 @@ export function asesmenFormValuesKosong(): AsesmenFormValues {
     tdSistolik: "",
     tdDiastolik: "",
     waktuPengukuran: "",
-    sumberData: SUMBER_DATA_OPTIONS[0],
+    sumberData: SUMBER_DATA_DEFAULT,
     tahunDiabetes: "",
     alatCekSendiri: "",
     vegetarian: "",
@@ -159,26 +160,26 @@ export function validasiKelompok(
 ): Record<string, string> {
   const errors: Record<string, string> = {};
   if (step === 1) {
-    if (!values.namaKtp.trim()) errors.namaKtp = "Nama lengkap sesuai KTP wajib diisi.";
-    if (!waValid(values.wa)) errors.wa = "Nomor WhatsApp aktif wajib diisi (format 08… atau +62…).";
-    if (!values.jenisKelamin) errors.jenisKelamin = "Pilih jenis kelamin.";
-    if (!values.alamat.trim()) errors.alamat = "Alamat domisili wajib diisi.";
+    if (!values.namaKtp.trim()) errors['namaKtp'] = "Nama lengkap sesuai KTP wajib diisi.";
+    if (!waValid(values.wa)) errors['wa'] = "Nomor WhatsApp aktif wajib diisi (format 08… atau +62…).";
+    if (!values.jenisKelamin) errors['jenisKelamin'] = "Pilih jenis kelamin.";
+    if (!values.alamat.trim()) errors['alamat'] = "Alamat domisili wajib diisi.";
   }
   if (step === 2) {
-    if (!angkaDalam(values.beratKg, 1, 300)) errors.beratKg = "Berat badan wajib angka, satuan kg.";
-    if (!angkaDalam(values.tinggiCm, 30, 250)) errors.tinggiCm = "Tinggi badan wajib angka, satuan cm.";
+    if (!angkaDalam(values.beratKg, 1, 300)) errors['beratKg'] = "Berat badan wajib angka, satuan kg.";
+    if (!angkaDalam(values.tinggiCm, 30, 250)) errors['tinggiCm'] = "Tinggi badan wajib angka, satuan cm.";
     if (!angkaDalam(values.tdSistolik, 50, 260) || !angkaDalam(values.tdDiastolik, 20, 180)) {
-      errors.tekananDarah = "Tekanan darah wajib angka sistolik dan diastolik (mmHg).";
+      errors['tekananDarah'] = "Tekanan darah wajib angka sistolik dan diastolik (mmHg).";
     } else if (Number(values.tdSistolik.replace(",", ".")) <= Number(values.tdDiastolik.replace(",", "."))) {
-      errors.tekananDarah = "Sistolik harus lebih besar dari diastolik.";
+      errors['tekananDarah'] = "Sistolik harus lebih besar dari diastolik.";
     }
   }
   if (step === 3) {
     if (tampilkanFotoLuka(values) && !unggahan.fotoLuka) {
-      errors.fotoLuka = "Foto luka terbaru wajib diunggah karena keluhan luka dijawab Ya.";
+      errors['fotoLuka'] = "Foto luka terbaru wajib diunggah karena keluhan luka dijawab Ya.";
     }
     if (tampilkanDaftarObat(values) && !values.daftarObat.trim()) {
-      errors.daftarObat = `Tuliskan obat/insulin yang digunakan, atau isi "${TEKS_TIDAK_TAHU_OBAT}".`;
+      errors['daftarObat'] = `Tuliskan obat/insulin yang digunakan, atau isi "${TEKS_TIDAK_TAHU_OBAT}".`;
     }
   }
   return errors;

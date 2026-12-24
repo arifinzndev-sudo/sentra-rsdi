@@ -64,8 +64,6 @@ export function bisaAktifkanKepesertaan(
     templateDisetujui &&
     asesmenTerverifikasi &&
     pendaftaran.jadwalDisetujui &&
-    pendaftaran.status !== "Dibatalkan" &&
-    pendaftaran.statusPembayaran !== "Belum Lunas" &&
-    pendaftaran.statusPembayaran !== "Menunggu Verifikasi"
+    pendaftaran.status !== "Dibatalkan"
   );
 }

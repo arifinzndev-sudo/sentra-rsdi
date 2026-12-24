@@ -15,6 +15,9 @@ export type JenisAktivitasTemplate =
 export interface TenagaOperasional {
   id: string;
   nama: string;
+  nomorWhatsApp?: string;
+  email?: string;
+  fotoProfil?: string;
   jenis: JenisTenaga;
   status: "Aktif" | "Nonaktif" | "Cuti";
   cabang: string;
@@ -40,6 +43,9 @@ export const TENAGA_OPERASIONAL: TenagaOperasional[] = tenagaAwal.map((tenaga, i
   return {
     id: tenaga.id,
     nama: tenaga.nama,
+    nomorWhatsApp: undefined,
+    email: undefined,
+    fotoProfil: undefined,
     jenis,
     status: tenaga.status === "Cuti" ? "Cuti" : "Aktif",
     cabang: tenaga.cabang,

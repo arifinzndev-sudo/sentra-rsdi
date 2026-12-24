@@ -73,7 +73,8 @@ export const MENU_GROUPS: MenuGroup[] = [
     title: "Advisor & Pendamping",
     icon: UserRoundCheck,
     items: [
-      { path: "/tenaga/data", title: "Data Tenaga", stage: 3 },
+      { path: "/tenaga/advisor", title: "Daftar Advisor", stage: 3 },
+      { path: "/tenaga/pendamping", title: "Daftar Pendamping", stage: 3 },
       { path: "/tenaga/ketersediaan", title: "Ketersediaan", stage: 3 },
       { path: "/tenaga/penugasan", title: "Penugasan", stage: 3 },
     ],
@@ -122,7 +123,11 @@ export const MENU_GROUPS: MenuGroup[] = [
   {
     title: "DLI & Kegiatan Intensif",
     icon: Activity,
-    items: [{ path: "/dli", title: "Program Intensif", stage: 6 }],
+    items: [
+      { path: "/dli", title: "Program Intensif", stage: 6 },
+      { path: "/dli/lokasi", title: "Lokasi Kegiatan", stage: 6 },
+      { path: "/dli/kegiatan", title: "Manajemen Kegiatan", stage: 6 },
+    ],
   },
   {
     title: "Monitoring & Tindak Lanjut",

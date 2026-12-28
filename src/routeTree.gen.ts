@@ -50,10 +50,14 @@ import { Route as ProgramAktifRouteImport } from './routes/program/aktif'
 import { Route as ProgramPendaftaranRouteImport } from './routes/program/pendaftaran'
 import { Route as ProgramProgresRouteImport } from './routes/program/progres'
 import { Route as ProgramTemplateRouteImport } from './routes/program/template'
+import { Route as TenagaAdvisorRouteImport } from './routes/tenaga/advisor'
 import { Route as TenagaDataRouteImport } from './routes/tenaga/data'
 import { Route as TenagaKetersediaanRouteImport } from './routes/tenaga/ketersediaan'
+import { Route as TenagaPendampingRouteImport } from './routes/tenaga/pendamping'
 import { Route as TenagaPenugasanRouteImport } from './routes/tenaga/penugasan'
 import { Route as PesertaAsesmenFormulirRouteImport } from './routes/peserta/asesmen_.formulir'
+import { Route as TenagaAdvisorIdRouteImport } from './routes/tenaga/advisor.$id'
+import { Route as TenagaPendampingIdRouteImport } from './routes/tenaga/pendamping.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -263,6 +267,11 @@ const ProgramTemplateRoute = ProgramTemplateRouteImport.update({
   path: '/program/template',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TenagaAdvisorRoute = TenagaAdvisorRouteImport.update({
+  id: '/tenaga/advisor',
+  path: '/tenaga/advisor',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TenagaDataRoute = TenagaDataRouteImport.update({
   id: '/tenaga/data',
   path: '/tenaga/data',
@@ -271,6 +280,11 @@ const TenagaDataRoute = TenagaDataRouteImport.update({
 const TenagaKetersediaanRoute = TenagaKetersediaanRouteImport.update({
   id: '/tenaga/ketersediaan',
   path: '/tenaga/ketersediaan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TenagaPendampingRoute = TenagaPendampingRouteImport.update({
+  id: '/tenaga/pendamping',
+  path: '/tenaga/pendamping',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TenagaPenugasanRoute = TenagaPenugasanRouteImport.update({
@@ -282,6 +296,16 @@ const PesertaAsesmenFormulirRoute = PesertaAsesmenFormulirRouteImport.update({
   id: '/peserta/asesmen_/formulir',
   path: '/peserta/asesmen/formulir',
   getParentRoute: () => rootRouteImport,
+} as any)
+const TenagaAdvisorIdRoute = TenagaAdvisorIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => TenagaAdvisorRoute,
+} as any)
+const TenagaPendampingIdRoute = TenagaPendampingIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => TenagaPendampingRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -326,10 +350,14 @@ export interface FileRoutesByFullPath {
   '/program/pendaftaran': typeof ProgramPendaftaranRoute
   '/program/progres': typeof ProgramProgresRoute
   '/program/template': typeof ProgramTemplateRoute
+  '/tenaga/advisor': typeof TenagaAdvisorRouteWithChildren
   '/tenaga/data': typeof TenagaDataRoute
   '/tenaga/ketersediaan': typeof TenagaKetersediaanRoute
+  '/tenaga/pendamping': typeof TenagaPendampingRouteWithChildren
   '/tenaga/penugasan': typeof TenagaPenugasanRoute
   '/peserta/asesmen/formulir': typeof PesertaAsesmenFormulirRoute
+  '/tenaga/advisor/$id': typeof TenagaAdvisorIdRoute
+  '/tenaga/pendamping/$id': typeof TenagaPendampingIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -373,10 +401,14 @@ export interface FileRoutesByTo {
   '/program/pendaftaran': typeof ProgramPendaftaranRoute
   '/program/progres': typeof ProgramProgresRoute
   '/program/template': typeof ProgramTemplateRoute
+  '/tenaga/advisor': typeof TenagaAdvisorRouteWithChildren
   '/tenaga/data': typeof TenagaDataRoute
   '/tenaga/ketersediaan': typeof TenagaKetersediaanRoute
+  '/tenaga/pendamping': typeof TenagaPendampingRouteWithChildren
   '/tenaga/penugasan': typeof TenagaPenugasanRoute
   '/peserta/asesmen/formulir': typeof PesertaAsesmenFormulirRoute
+  '/tenaga/advisor/$id': typeof TenagaAdvisorIdRoute
+  '/tenaga/pendamping/$id': typeof TenagaPendampingIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -421,10 +453,14 @@ export interface FileRoutesById {
   '/program/pendaftaran': typeof ProgramPendaftaranRoute
   '/program/progres': typeof ProgramProgresRoute
   '/program/template': typeof ProgramTemplateRoute
+  '/tenaga/advisor': typeof TenagaAdvisorRouteWithChildren
   '/tenaga/data': typeof TenagaDataRoute
   '/tenaga/ketersediaan': typeof TenagaKetersediaanRoute
+  '/tenaga/pendamping': typeof TenagaPendampingRouteWithChildren
   '/tenaga/penugasan': typeof TenagaPenugasanRoute
   '/peserta/asesmen_/formulir': typeof PesertaAsesmenFormulirRoute
+  '/tenaga/advisor/$id': typeof TenagaAdvisorIdRoute
+  '/tenaga/pendamping/$id': typeof TenagaPendampingIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -470,10 +506,14 @@ export interface FileRouteTypes {
     | '/program/pendaftaran'
     | '/program/progres'
     | '/program/template'
+    | '/tenaga/advisor'
     | '/tenaga/data'
     | '/tenaga/ketersediaan'
+    | '/tenaga/pendamping'
     | '/tenaga/penugasan'
     | '/peserta/asesmen/formulir'
+    | '/tenaga/advisor/$id'
+    | '/tenaga/pendamping/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -517,10 +557,14 @@ export interface FileRouteTypes {
     | '/program/pendaftaran'
     | '/program/progres'
     | '/program/template'
+    | '/tenaga/advisor'
     | '/tenaga/data'
     | '/tenaga/ketersediaan'
+    | '/tenaga/pendamping'
     | '/tenaga/penugasan'
     | '/peserta/asesmen/formulir'
+    | '/tenaga/advisor/$id'
+    | '/tenaga/pendamping/$id'
   id:
     | '__root__'
     | '/'
@@ -564,10 +608,14 @@ export interface FileRouteTypes {
     | '/program/pendaftaran'
     | '/program/progres'
     | '/program/template'
+    | '/tenaga/advisor'
     | '/tenaga/data'
     | '/tenaga/ketersediaan'
+    | '/tenaga/pendamping'
     | '/tenaga/penugasan'
     | '/peserta/asesmen_/formulir'
+    | '/tenaga/advisor/$id'
+    | '/tenaga/pendamping/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -612,8 +660,10 @@ export interface RootRouteChildren {
   ProgramPendaftaranRoute: typeof ProgramPendaftaranRoute
   ProgramProgresRoute: typeof ProgramProgresRoute
   ProgramTemplateRoute: typeof ProgramTemplateRoute
+  TenagaAdvisorRoute: typeof TenagaAdvisorRouteWithChildren
   TenagaDataRoute: typeof TenagaDataRoute
   TenagaKetersediaanRoute: typeof TenagaKetersediaanRoute
+  TenagaPendampingRoute: typeof TenagaPendampingRouteWithChildren
   TenagaPenugasanRoute: typeof TenagaPenugasanRoute
   PesertaAsesmenFormulirRoute: typeof PesertaAsesmenFormulirRoute
 }
@@ -907,6 +957,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgramTemplateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tenaga/advisor': {
+      id: '/tenaga/advisor'
+      path: '/tenaga/advisor'
+      fullPath: '/tenaga/advisor'
+      preLoaderRoute: typeof TenagaAdvisorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tenaga/data': {
       id: '/tenaga/data'
       path: '/tenaga/data'
@@ -919,6 +976,13 @@ declare module '@tanstack/react-router' {
       path: '/tenaga/ketersediaan'
       fullPath: '/tenaga/ketersediaan'
       preLoaderRoute: typeof TenagaKetersediaanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tenaga/pendamping': {
+      id: '/tenaga/pendamping'
+      path: '/tenaga/pendamping'
+      fullPath: '/tenaga/pendamping'
+      preLoaderRoute: typeof TenagaPendampingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tenaga/penugasan': {
@@ -935,8 +999,45 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PesertaAsesmenFormulirRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tenaga/advisor/$id': {
+      id: '/tenaga/advisor/$id'
+      path: '/$id'
+      fullPath: '/tenaga/advisor/$id'
+      preLoaderRoute: typeof TenagaAdvisorIdRouteImport
+      parentRoute: typeof TenagaAdvisorRoute
+    }
+    '/tenaga/pendamping/$id': {
+      id: '/tenaga/pendamping/$id'
+      path: '/$id'
+      fullPath: '/tenaga/pendamping/$id'
+      preLoaderRoute: typeof TenagaPendampingIdRouteImport
+      parentRoute: typeof TenagaPendampingRoute
+    }
   }
 }
+
+interface TenagaAdvisorRouteChildren {
+  TenagaAdvisorIdRoute: typeof TenagaAdvisorIdRoute
+}
+
+const TenagaAdvisorRouteChildren: TenagaAdvisorRouteChildren = {
+  TenagaAdvisorIdRoute: TenagaAdvisorIdRoute,
+}
+
+const TenagaAdvisorRouteWithChildren = TenagaAdvisorRoute._addFileChildren(
+  TenagaAdvisorRouteChildren,
+)
+
+interface TenagaPendampingRouteChildren {
+  TenagaPendampingIdRoute: typeof TenagaPendampingIdRoute
+}
+
+const TenagaPendampingRouteChildren: TenagaPendampingRouteChildren = {
+  TenagaPendampingIdRoute: TenagaPendampingIdRoute,
+}
+
+const TenagaPendampingRouteWithChildren =
+  TenagaPendampingRoute._addFileChildren(TenagaPendampingRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -980,8 +1081,10 @@ const rootRouteChildren: RootRouteChildren = {
   ProgramPendaftaranRoute: ProgramPendaftaranRoute,
   ProgramProgresRoute: ProgramProgresRoute,
   ProgramTemplateRoute: ProgramTemplateRoute,
+  TenagaAdvisorRoute: TenagaAdvisorRouteWithChildren,
   TenagaDataRoute: TenagaDataRoute,
   TenagaKetersediaanRoute: TenagaKetersediaanRoute,
+  TenagaPendampingRoute: TenagaPendampingRouteWithChildren,
   TenagaPenugasanRoute: TenagaPenugasanRoute,
   PesertaAsesmenFormulirRoute: PesertaAsesmenFormulirRoute,
 }

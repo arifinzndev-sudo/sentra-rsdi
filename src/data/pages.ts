@@ -92,7 +92,7 @@ const PAGE_CONFIGS: Record<string, PageConfig> = {
     description:
       "Pencatatan Peserta yang masuk ke sebuah program: pemilihan paket, tarif berlaku, jadwal mulai, dan penugasan tenaga.",
     features: [
-      "Pemilihan tarif dari master program berstatus aktif",
+      "Snapshot tarif dan ketentuan dari master program",
       "Snapshot tarif tersimpan historis saat transaksi",
       "Pemeriksaan konflik jadwal sebelum konfirmasi",
     ],
@@ -181,6 +181,28 @@ const PAGE_CONFIGS: Record<string, PageConfig> = {
     ],
     demo: "tenaga",
   },
+  "/tenaga/advisor": {
+    title: "Daftar Advisor",
+    description: "Kelola profil, kompetensi, layanan, cabang, penugasan, dan status Advisor. Data simulasi; kewenangan layanan perlu diverifikasi.",
+    features: ["Profil Advisor terpisah dari Pendamping", "Pencarian, filter, tambah, dan edit profil", "Riwayat penugasan dan ketersediaan"],
+    demo: "tenaga",
+  },
+  "/tenaga/advisor/$id": {
+    title: "Detail Advisor",
+    description: "Profil, kompetensi, penugasan, dan ketersediaan Advisor. Data simulasi; kewenangan perlu dikonfirmasi.",
+    features: ["Profil tenaga", "Riwayat penugasan", "Ketersediaan dan cuti"],
+  },
+  "/tenaga/pendamping": {
+    title: "Daftar Pendamping",
+    description: "Kelola Pendamping untuk pendampingan, monitoring, pengingat, arahan sesuai SOP, dan tindak lanjut. Data simulasi.",
+    features: ["Profil Pendamping terpisah dari Advisor", "Pencarian, filter, tambah, dan edit profil", "Riwayat penugasan dan ketersediaan"],
+    demo: "tenaga",
+  },
+  "/tenaga/pendamping/$id": {
+    title: "Detail Pendamping",
+    description: "Profil, penugasan, dan ketersediaan Pendamping. Data simulasi.",
+    features: ["Profil tenaga", "Riwayat penugasan", "Ketersediaan dan cuti"],
+  },
   "/tenaga/ketersediaan": {
     title: "Ketersediaan Tenaga",
     description:
@@ -190,6 +212,21 @@ const PAGE_CONFIGS: Record<string, PageConfig> = {
       "Dasar pemeriksaan konflik penjadwalan",
       "Ketersediaan per cabang",
     ],
+  },
+  "/katalog/program/$kode": {
+    title: "Detail Program & Tarif",
+    description: "Detail ketentuan, status persetujuan, versi tarif, dan riwayat perubahan program. Tarif usulan bukan harga aktif.",
+    features: ["Detail program", "Riwayat versi tarif", "Status persetujuan"],
+  },
+  "/dli/lokasi": {
+    title: "Lokasi Kegiatan DLI",
+    description: "Master lokasi kegiatan intensif yang dipisahkan dari master cabang. Data simulasi; alamat dan kapasitas belum dikonfirmasi.",
+    features: ["Lokasi hotel dan tempat kegiatan", "Status dan kapasitas", "Tambah dan edit lokasi simulasi"],
+  },
+  "/dli/kegiatan": {
+    title: "Manajemen Kegiatan DLI",
+    description: "Atur agenda harian DLI, lokasi, penanggung jawab, peserta, dan status kegiatan. Data simulasi.",
+    features: ["Beberapa aktivitas per hari", "Penanggung jawab dan lokasi", "Rekap status kegiatan"],
   },
   "/tenaga/penugasan": {
     title: "Penugasan Tenaga",
@@ -274,11 +311,11 @@ const PAGE_CONFIGS: Record<string, PageConfig> = {
   "/katalog/program": {
     title: "Katalog Program",
     description:
-      "Program yang dapat ditawarkan kepada calon Peserta beserta tarif dan status ketersediaan pendaftaran.",
+      "Master program dan tarif dengan status persetujuan yang jelas. Seluruh harga awal masih usulan dan belum dapat dianggap aktif.",
     features: [
-      "Master program dan versi tarif",
-      "Status usulan, aktif, dan arsip",
-      "Ketersediaan pendaftaran per cabang",
+      "Tujuh program awal, detail dan riwayat versi tarif",
+      "Harga normal dan promo tetap berstatus Usulan",
+      "Status persetujuan dan cabang layanan",
     ],
     demo: "tarif",
   },

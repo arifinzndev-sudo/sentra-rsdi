@@ -24,6 +24,7 @@ const STATUS_TONE: Record<string, ToneStatus> = {
   Cicilan: "info",
   "Menunggu Verifikasi": "neutral",
   "Menunggu Persetujuan": "warning",
+  "Menunggu Konfirmasi": "warning",
   "Tidak Aktif": "muted",
   Nonaktif: "muted",
   // Sesi & konfirmasi
@@ -40,7 +41,6 @@ const STATUS_TONE: Record<string, ToneStatus> = {
   Berjalan: "success",
   "Menunggu Mulai": "muted",
   Ditangguhkan: "warning",
-  Dibatalkan: "danger",
   Rancangan: "muted",
   Disetujui: "success",
   "Belum Dimulai": "muted",

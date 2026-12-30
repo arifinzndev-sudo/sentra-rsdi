@@ -55,6 +55,7 @@ import { Route as TenagaDataRouteImport } from './routes/tenaga/data'
 import { Route as TenagaKetersediaanRouteImport } from './routes/tenaga/ketersediaan'
 import { Route as TenagaPendampingRouteImport } from './routes/tenaga/pendamping'
 import { Route as TenagaPenugasanRouteImport } from './routes/tenaga/penugasan'
+import { Route as KatalogProgramKodeRouteImport } from './routes/katalog/program.$kode'
 import { Route as PesertaAsesmenFormulirRouteImport } from './routes/peserta/asesmen_.formulir'
 import { Route as TenagaAdvisorIdRouteImport } from './routes/tenaga/advisor.$id'
 import { Route as TenagaPendampingIdRouteImport } from './routes/tenaga/pendamping.$id'
@@ -292,6 +293,11 @@ const TenagaPenugasanRoute = TenagaPenugasanRouteImport.update({
   path: '/tenaga/penugasan',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KatalogProgramKodeRoute = KatalogProgramKodeRouteImport.update({
+  id: '/$kode',
+  path: '/$kode',
+  getParentRoute: () => KatalogProgramRoute,
+} as any)
 const PesertaAsesmenFormulirRoute = PesertaAsesmenFormulirRouteImport.update({
   id: '/peserta/asesmen_/formulir',
   path: '/peserta/asesmen/formulir',
@@ -324,7 +330,7 @@ export interface FileRoutesByFullPath {
   '/katalog/konsultasi': typeof KatalogKonsultasiRoute
   '/katalog/penunjang': typeof KatalogPenunjangRoute
   '/katalog/produk': typeof KatalogProdukRoute
-  '/katalog/program': typeof KatalogProgramRoute
+  '/katalog/program': typeof KatalogProgramRouteWithChildren
   '/katalog/promo': typeof KatalogPromoRoute
   '/pengaturan/audit': typeof PengaturanAuditRoute
   '/pengaturan/cabang': typeof PengaturanCabangRoute
@@ -355,6 +361,7 @@ export interface FileRoutesByFullPath {
   '/tenaga/ketersediaan': typeof TenagaKetersediaanRoute
   '/tenaga/pendamping': typeof TenagaPendampingRouteWithChildren
   '/tenaga/penugasan': typeof TenagaPenugasanRoute
+  '/katalog/program/$kode': typeof KatalogProgramKodeRoute
   '/peserta/asesmen/formulir': typeof PesertaAsesmenFormulirRoute
   '/tenaga/advisor/$id': typeof TenagaAdvisorIdRoute
   '/tenaga/pendamping/$id': typeof TenagaPendampingIdRoute
@@ -375,7 +382,7 @@ export interface FileRoutesByTo {
   '/katalog/konsultasi': typeof KatalogKonsultasiRoute
   '/katalog/penunjang': typeof KatalogPenunjangRoute
   '/katalog/produk': typeof KatalogProdukRoute
-  '/katalog/program': typeof KatalogProgramRoute
+  '/katalog/program': typeof KatalogProgramRouteWithChildren
   '/katalog/promo': typeof KatalogPromoRoute
   '/pengaturan/audit': typeof PengaturanAuditRoute
   '/pengaturan/cabang': typeof PengaturanCabangRoute
@@ -406,6 +413,7 @@ export interface FileRoutesByTo {
   '/tenaga/ketersediaan': typeof TenagaKetersediaanRoute
   '/tenaga/pendamping': typeof TenagaPendampingRouteWithChildren
   '/tenaga/penugasan': typeof TenagaPenugasanRoute
+  '/katalog/program/$kode': typeof KatalogProgramKodeRoute
   '/peserta/asesmen/formulir': typeof PesertaAsesmenFormulirRoute
   '/tenaga/advisor/$id': typeof TenagaAdvisorIdRoute
   '/tenaga/pendamping/$id': typeof TenagaPendampingIdRoute
@@ -427,7 +435,7 @@ export interface FileRoutesById {
   '/katalog/konsultasi': typeof KatalogKonsultasiRoute
   '/katalog/penunjang': typeof KatalogPenunjangRoute
   '/katalog/produk': typeof KatalogProdukRoute
-  '/katalog/program': typeof KatalogProgramRoute
+  '/katalog/program': typeof KatalogProgramRouteWithChildren
   '/katalog/promo': typeof KatalogPromoRoute
   '/pengaturan/audit': typeof PengaturanAuditRoute
   '/pengaturan/cabang': typeof PengaturanCabangRoute
@@ -458,6 +466,7 @@ export interface FileRoutesById {
   '/tenaga/ketersediaan': typeof TenagaKetersediaanRoute
   '/tenaga/pendamping': typeof TenagaPendampingRouteWithChildren
   '/tenaga/penugasan': typeof TenagaPenugasanRoute
+  '/katalog/program/$kode': typeof KatalogProgramKodeRoute
   '/peserta/asesmen_/formulir': typeof PesertaAsesmenFormulirRoute
   '/tenaga/advisor/$id': typeof TenagaAdvisorIdRoute
   '/tenaga/pendamping/$id': typeof TenagaPendampingIdRoute
@@ -511,6 +520,7 @@ export interface FileRouteTypes {
     | '/tenaga/ketersediaan'
     | '/tenaga/pendamping'
     | '/tenaga/penugasan'
+    | '/katalog/program/$kode'
     | '/peserta/asesmen/formulir'
     | '/tenaga/advisor/$id'
     | '/tenaga/pendamping/$id'
@@ -562,6 +572,7 @@ export interface FileRouteTypes {
     | '/tenaga/ketersediaan'
     | '/tenaga/pendamping'
     | '/tenaga/penugasan'
+    | '/katalog/program/$kode'
     | '/peserta/asesmen/formulir'
     | '/tenaga/advisor/$id'
     | '/tenaga/pendamping/$id'
@@ -613,6 +624,7 @@ export interface FileRouteTypes {
     | '/tenaga/ketersediaan'
     | '/tenaga/pendamping'
     | '/tenaga/penugasan'
+    | '/katalog/program/$kode'
     | '/peserta/asesmen_/formulir'
     | '/tenaga/advisor/$id'
     | '/tenaga/pendamping/$id'
@@ -634,7 +646,7 @@ export interface RootRouteChildren {
   KatalogKonsultasiRoute: typeof KatalogKonsultasiRoute
   KatalogPenunjangRoute: typeof KatalogPenunjangRoute
   KatalogProdukRoute: typeof KatalogProdukRoute
-  KatalogProgramRoute: typeof KatalogProgramRoute
+  KatalogProgramRoute: typeof KatalogProgramRouteWithChildren
   KatalogPromoRoute: typeof KatalogPromoRoute
   PengaturanAuditRoute: typeof PengaturanAuditRoute
   PengaturanCabangRoute: typeof PengaturanCabangRoute
@@ -992,6 +1004,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TenagaPenugasanRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/katalog/program/$kode': {
+      id: '/katalog/program/$kode'
+      path: '/$kode'
+      fullPath: '/katalog/program/$kode'
+      preLoaderRoute: typeof KatalogProgramKodeRouteImport
+      parentRoute: typeof KatalogProgramRoute
+    }
     '/peserta/asesmen_/formulir': {
       id: '/peserta/asesmen_/formulir'
       path: '/peserta/asesmen/formulir'
@@ -1015,6 +1034,18 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface KatalogProgramRouteChildren {
+  KatalogProgramKodeRoute: typeof KatalogProgramKodeRoute
+}
+
+const KatalogProgramRouteChildren: KatalogProgramRouteChildren = {
+  KatalogProgramKodeRoute: KatalogProgramKodeRoute,
+}
+
+const KatalogProgramRouteWithChildren = KatalogProgramRoute._addFileChildren(
+  KatalogProgramRouteChildren,
+)
 
 interface TenagaAdvisorRouteChildren {
   TenagaAdvisorIdRoute: typeof TenagaAdvisorIdRoute
@@ -1055,7 +1086,7 @@ const rootRouteChildren: RootRouteChildren = {
   KatalogKonsultasiRoute: KatalogKonsultasiRoute,
   KatalogPenunjangRoute: KatalogPenunjangRoute,
   KatalogProdukRoute: KatalogProdukRoute,
-  KatalogProgramRoute: KatalogProgramRoute,
+  KatalogProgramRoute: KatalogProgramRouteWithChildren,
   KatalogPromoRoute: KatalogPromoRoute,
   PengaturanAuditRoute: PengaturanAuditRoute,
   PengaturanCabangRoute: PengaturanCabangRoute,
